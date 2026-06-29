@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions — GlobalKart</title>
+  <meta name="description" content="Find answers to sourcing FAQs on MOQ, international price negotiation, custom cargo shipping, and payments on GlobalKart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      padding: 5rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    
+    .faq-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--clr-border);
+      margin-bottom: 3rem;
+    }
+    .faq-tab-btn {
+      padding: 1rem 1.25rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+    .faq-tab-btn.active {
+      color: var(--clr-primary);
+      border-bottom-color: var(--clr-primary);
+      font-weight: 700;
+    }
+    
+    /* Accordion styles */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .accordion-item {
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--clr-border);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .accordion-header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      color: var(--clr-dark);
+      user-select: none;
+    }
+    .accordion-icon {
+      font-size: 1.25rem;
+      transition: transform 0.3s;
+      color: var(--clr-primary);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      padding: 0 2rem;
+      color: var(--clr-text-2);
+      font-size: var(--fs-sm);
+      line-height: 1.75;
+    }
+    .accordion-item.open {
+      border-color: var(--clr-primary);
+      box-shadow: var(--shadow-md);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 300px;
+      padding: 0 2rem 2.0rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about sourcing, global delivery logistics, and customized price bidding negotiation on GlobalKart.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div style="background:white;border-bottom:1px solid var(--clr-border-light);">
+  <div class="container" style="padding-block:0.75rem;">
+    <div class="breadcrumb">
+      <a href="index.html" class="breadcrumb-item">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-item active">FAQ</span>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<section class="section" style="background:var(--clr-surface); min-height:75vh">
+  <div class="container">
+    <div class="faq-tabs" id="faq-tabs-wrap">
+      <button class="faq-tab-btn active" data-cat="all">All Sourcing FAQs</button>
+      <button class="faq-tab-btn" data-cat="buying">Buying Sourcing</button>
+      <button class="faq-tab-btn" data-cat="neg">Negotiation</button>
+      <button class="faq-tab-btn" data-cat="shipping">Shipping &amp; Logistics</button>
+      <button class="faq-tab-btn" data-cat="payments">Payments</button>
+      <button class="faq-tab-btn" data-cat="sellers">Seller Verification</button>
+      <button class="faq-tab-btn" data-cat="tracking">Tracking Orders</button>
+    </div>
+
+    <div class="faq-list" id="faq-accordion-wrap">
+      <!-- Generated via JS for completeness and search filter -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+const faqs = [
+  {
+    cat: 'buying',
+    q: 'How do I place a bulk order on GlobalKart?',
+    a: 'Simply select the target product, adjust your desired sourcing quantities to meet the exporter Minimum Order Quantity (MOQ), and click "Buy Now". You can then input your shipping location and proceed to checkout.'
+  },
+  {
+    cat: 'buying',
+    q: 'What is MOQ (Minimum Order Quantity)?',
+    a: 'MOQ is set by each verified seller to ensure shipping efficiency for international cargo. It represents the smallest number of units you can purchase for standard checkouts. If you need fewer units, you can use the "Negotiate Quote" feature.'
+  },
+  {
+    cat: 'neg',
+    q: 'How does the Price Negotiation tool work?',
+    a: 'If you want to negotiate wholesale discounts, click "Negotiate Quote" on a product. You can submit a bid offering your desired unit pricing and quantity. Exporters review bids and respond with counter-offers via email.'
+  },
+  {
+    cat: 'neg',
+    q: 'Can I negotiate international shipping logistics?',
+    a: 'Yes, in the Quote Negotiation room, click the "Shipping & Logistics" tab. You can request discounted rates, custom palletized packing, split dispatches, or faster customs handling directly from the seller.'
+  },
+  {
+    cat: 'shipping',
+    q: 'What international shipping channels are supported?',
+    a: 'We support Standard Cargo Air (15-30 days), Express Courier Cargo (7-12 days), Commercial Air Freight (5-8 days), Ocean Container Freight (30-45 days), and Ex-works factory pickup.'
+  },
+  {
+    cat: 'shipping',
+    q: 'Who handles customs clearance and international duty clearances?',
+    a: 'For Standard Air and Express Cargo checkouts, GlobalKart coordinates customs documentation. For large bulk Ocean or Commercial Air Freight cargo, buyers coordinate import clearance with customs brokers at seaports.'
+  },
+  {
+    cat: 'payments',
+    q: 'Which currencies are supported?',
+    a: 'You can browse and pay in 8 currencies: INR (₹), USD ($), EUR (€), GBP (£), AUD (A$), CAD (C$), AED (د.إ), and JPY (¥). Currency exchange rates update dynamically on the navbar.'
+  },
+  {
+    cat: 'payments',
+    q: 'Is there a live payment integration on this MVP platform?',
+    a: 'No. GlobalKart is currently a prototype. Placing an order registers a mock order in your local browser storage for simulation, with no actual transaction or payments charged.'
+  },
+  {
+    cat: 'sellers',
+    q: 'Are the sellers background checked?',
+    a: 'Yes. All registered Indian exporters, MSMEs, and manufacturers on GlobalKart undergo business license checks, export code verification, and bank verification before receiving the "Verified Exporter" badge.'
+  },
+  {
+    cat: 'sellers',
+    q: 'Can I request product samples before bulk buying?',
+    a: 'Absolutely. You can click "Inquire with Exporter" on their profile or product page to submit custom sample requests and coordinate prototype shipping terms.'
+  },
+  {
+    cat: 'tracking',
+    q: 'How do I track my shipping timeline?',
+    a: 'Once an order is created, visit the "Track Order" page and input your Order ID (e.g. GK104523). The timeline displays current progress from seller acceptance, packing, customs, ocean transit, to door delivery.'
+  }
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+  const accordionWrap = document.getElementById('faq-accordion-wrap');
+  
+  function renderFaqs(catFilter = 'all') {
+    const filtered = catFilter === 'all' ? faqs : faqs.filter(f => f.cat === catFilter);
+    
+    accordionWrap.innerHTML = filtered.map(f => `
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>${f.q}</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-content">
+          <p>${f.a}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  // Wire Category Tabs
+  document.querySelectorAll('.faq-tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.faq-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFaqs(btn.dataset.cat);
+    });
+  });
+  
+  // Init
+  renderFaqs();
+});
+
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const open = item.classList.contains('open');
+  
+  // Close all other accordions
+  document.querySelectorAll('.accordion-item').forEach(el => {
+    el.classList.remove('open');
+  });
+  
+  if (!open) {
+    item.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>

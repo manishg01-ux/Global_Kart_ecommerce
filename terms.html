@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions — GlobalKart</title>
+  <meta name="description" content="GlobalKart Terms and Conditions for buyers and exporters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-dark) 0%, var(--clr-primary-dark) 100%);
+      padding: 5rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .legal-nav {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+      background: white;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .legal-nav-link {
+      display: block;
+      padding: .6rem 1rem;
+      color: var(--clr-text-muted);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+    }
+    .legal-nav-link:hover, .legal-nav-link.active {
+      color: var(--clr-primary);
+      background: var(--clr-primary-pale);
+      font-weight: 600;
+    }
+    .legal-prose {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 3.5rem;
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-md);
+    }
+    .legal-prose h2 {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      color: var(--clr-dark);
+      margin: 2.5rem 0 1rem;
+      border-bottom: 1px solid var(--clr-border-light);
+      padding-bottom: 0.5rem;
+    }
+    .legal-prose h2:first-child { margin-top: 0; }
+    .legal-prose p {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-2);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .legal-layout { grid-template-columns: 1fr; }
+      .legal-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Terms &amp; Conditions</h1>
+    <p>Last Updated: June 2026 • Legal framework for the GlobalKart marketplace.</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section" style="background:var(--clr-surface); min-height:80vh">
+  <div class="container">
+    <div class="legal-layout">
+      <!-- Sticky Nav -->
+      <aside class="legal-nav">
+        <a href="#accept" class="legal-nav-link active">1. Acceptance of Terms</a>
+        <a href="#services" class="legal-nav-link">2. Marketplace Services</a>
+        <a href="#buyer" class="legal-nav-link">3. Buyer Obligations</a>
+        <a href="#seller" class="legal-nav-link">4. Seller Obligations</a>
+        <a href="#prohibited" class="legal-nav-link">5. Prohibited Activities</a>
+        <a href="#payment" class="legal-nav-link">6. Payment Terms</a>
+        <a href="#shipping" class="legal-nav-link">7. Shipping &amp; Delivery</a>
+        <a href="#refunds" class="legal-nav-link">8. Returns &amp; Refunds</a>
+        <a href="#ip" class="legal-nav-link">9. Intellectual Property</a>
+        <a href="#liability" class="legal-nav-link">10. Limitation of Liability</a>
+        <a href="#governing" class="legal-nav-link">11. Governing Law</a>
+        <a href="#contact" class="legal-nav-link">12. Contact</a>
+      </aside>
+
+      <!-- Content -->
+      <main class="legal-prose">
+        <h2 id="accept">1. Acceptance of Terms</h2>
+        <p>By accessing, registering, or transacting on the GlobalKart website, you agree to comply with and be bound by these Terms and Conditions. If you disagree with any part of these terms, you must cease using the platform immediately.</p>
+
+        <h2 id="services">2. Marketplace Services</h2>
+        <p>GlobalKart operates as a B2B and B2C prototype platform connecting international wholesale buyers with verified Indian handicraft exporters, MSMEs, and cooperatives. GlobalKart provides discovery, negotiation, and tracking tools, but is not a party to contract settlements.</p>
+
+        <h2 id="buyer">3. Buyer Obligations</h2>
+        <p>Buyers warrant that they are authorized businesses or individuals purchasing products. Buyers are responsible for importing regulations, customs declarations, and local taxes within their destination countries.</p>
+
+        <h2 id="seller">4. Seller Obligations</h2>
+        <p>Exporters must maintain valid business licenses and verify the authenticity and standards of their products. Sellers warrant that descriptions, images, and lead times represent authentic physical inventory.</p>
+
+        <h2 id="prohibited">5. Prohibited Activities</h2>
+        <p>Users may not engage in reverse-engineering, scraping, listing unauthorized copyright replicas, circumventing platform negotiation workflows, or submitting fraudulent quotes.</p>
+
+        <h2 id="payment">6. Payment Terms</h2>
+        <p>All payments, invoicing, and checkout flows run on a simulated payment checkout pipeline for prototype evaluation. No real bank accounts are charged.</p>
+
+        <h2 id="shipping">7. Shipping and Delivery</h2>
+        <p>Sellers are responsible for dispatching cargo to the chosen logistics courier. Delivery dates are estimates only and transit times depend on destination customs clearances.</p>
+
+        <h2 id="refunds">8. Returns and Refunds</h2>
+        <p>Because GlobalKart operates as an MVP prototype simulating transactions, refund requests, disputes, or damage cargo reports are managed via mock mediation emails with the support desk.</p>
+
+        <h2 id="ip">9. Intellectual Property</h2>
+        <p>All logos, typography, styling, layouts, and curated collections are proprietary property of GlobalKart. Product designs remain the property of their respective artisan sellers.</p>
+
+        <h2 id="liability">10. Limitation of Liability</h2>
+        <p>GlobalKart shall not be liable for direct, indirect, incidental, or consequential damages resulting from transaction simulation, logistics delays, or platform downtime.</p>
+
+        <h2 id="governing">11. Governing Law</h2>
+        <p>These Terms &amp; Conditions are governed by the laws of India. Any disputes arising from these terms will be settled in Bengaluru courts.</p>
+
+        <h2 id="contact">12. Contact</h2>
+        <p>For inquiries regarding these Terms &amp; Conditions, please contact legal@globalkart.com.</p>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const links = document.querySelectorAll('.legal-nav-link');
+  
+  window.addEventListener('scroll', function() {
+    let current = '';
+    document.querySelectorAll('.legal-prose h2').forEach(h2 => {
+      const top = h2.offsetTop - 120;
+      if (window.scrollY >= top) {
+        current = h2.getAttribute('id');
+      }
+    });
+    
+    links.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === `#${current}`) {
+        l.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

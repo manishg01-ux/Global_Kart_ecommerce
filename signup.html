@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — GlobalKart</title>
+  <meta name="description" content="Create a buyer or exporter account on GlobalKart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(203,162,56,0.15) 0%, transparent 40%),
+                  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='2' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .auth-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: 3rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-2xl);
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+    
+    .type-card {
+      border: 2px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      cursor: pointer;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.3s;
+    }
+    .type-card.active {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary-pale);
+      color: var(--clr-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div style="margin-bottom: 2rem">
+      <a href="index.html" class="nav-logo" style="justify-content:center; margin-bottom: 1rem">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text" style="color:var(--clr-dark)">Global<span>Kart</span></span>
+      </a>
+      <h2 style="font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:800;color:var(--clr-dark);margin-bottom:.5rem">Create Your Account</h2>
+      <p style="color:var(--clr-text-muted);font-size:var(--fs-sm)">Join India's premium global B2B and B2C marketplace</p>
+    </div>
+
+    <!-- Account type selector -->
+    <div style="display:flex;gap:1rem;margin-bottom:2rem">
+      <div class="type-card active" onclick="selectType(this, 'buyer')">
+        <span style="font-size:1.5rem">🛒</span>
+        <strong>International Buyer</strong>
+      </div>
+      <div class="type-card" onclick="selectType(this, 'seller')">
+        <span style="font-size:1.5rem">🏪</span>
+        <strong>Artisan / Exporter</strong>
+      </div>
+    </div>
+
+    <form onsubmit="handleSignup(event)" style="text-align:left">
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Full Name</label>
+        <input type="text" required placeholder="John Doe" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+      </div>
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Email</label>
+        <input type="email" required placeholder="you@company.com" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+      </div>
+      <div class="grid-2" style="margin-bottom:1rem">
+        <div>
+          <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Password</label>
+          <input type="password" required placeholder="••••••••" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+        </div>
+        <div>
+          <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Confirm Password</label>
+          <input type="password" required placeholder="••••••••" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+        </div>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Country</label>
+        <select style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)">
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Germany</option>
+          <option>Australia</option>
+          <option>Canada</option>
+          <option>UAE</option>
+          <option>Japan</option>
+          <option>India</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:1.5rem">
+        <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:var(--fs-xs);color:var(--clr-text-muted);cursor:pointer">
+          <input type="checkbox" required style="margin-top:.15rem" />
+          <span>I agree to the <a href="terms.html" style="color:var(--clr-primary)">Terms &amp; Conditions</a> and <a href="privacy-policy.html" style="color:var(--clr-primary)">Privacy Policy</a>.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg" style="margin-bottom:1.5rem">Create Account</button>
+
+      <div style="text-align:center;font-size:var(--fs-sm);color:var(--clr-text-muted)">
+        Already have an account? <a href="login.html" style="color:var(--clr-primary);font-weight:700">Log In</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script>
+let selectedRole = 'buyer';
+
+function selectType(card, role) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+  selectedRole = role;
+}
+
+function handleSignup(e) {
+  e.preventDefault();
+  gkToast('Account Created!', 'Welcome to GlobalKart. Redirecting...', 'success');
+  setTimeout(() => {
+    window.location.href = selectedRole === 'seller' ? 'become-seller.html' : 'index.html';
+  }, 1500);
+}
+</script>
+</body>
+</html>

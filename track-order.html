@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order Sourcing — GlobalKart</title>
+  <meta name="description" content="Track your international cargo shipping progress and artisan fulfillment states on GlobalKart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      padding: 5rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    .track-search-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-lg);
+      max-width: 700px;
+      margin: -2.5rem auto 3rem;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .demo-chip {
+      background: var(--clr-surface-2);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-pill);
+      padding: .4rem 1rem;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--clr-text-2);
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .demo-chip:hover {
+      background: var(--clr-primary-pale);
+      border-color: var(--clr-primary);
+      color: var(--clr-primary);
+    }
+    
+    .track-result-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--clr-border);
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .track-order-id {
+      font-family: var(--font-display);
+      font-size: var(--fs-4xl);
+      font-weight: 800;
+      color: var(--clr-primary);
+    }
+    .track-status-pill {
+      background: var(--clr-primary);
+      color: white;
+      padding: .5rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: var(--fs-sm);
+    }
+    .track-product-row {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem;
+      background: var(--clr-surface);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+    .track-product-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+    .track-footer {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--clr-border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link active">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Track Sourcing Shipment</h1>
+    <p>Track your artisan packing, customs clearance, and global transit timeline stages in real-time.</p>
+  </div>
+</section>
+
+<!-- TRACK CARD -->
+<div class="container">
+  <div class="track-search-card">
+    <h2 style="font-family:var(--font-display);font-size:var(--fs-2xl);text-align:center;margin-bottom:1.5rem">Enter Order Sourcing ID</h2>
+    
+    <form id="track-form" style="display:flex;gap:.75rem;margin-bottom:1.5rem">
+      <input type="text" id="track-input" required placeholder="Enter Order ID (e.g. GK104523)" style="flex:1;padding:.8rem 1.5rem;border-radius:var(--radius-pill);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-md)" />
+      <button type="submit" class="btn btn-primary btn-lg" style="border-radius:var(--radius-pill);padding-inline:2rem">Search</button>
+    </form>
+    
+    <div style="text-align:center">
+      <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);display:block;margin-bottom:.5rem">Quick Demo Sourcing IDs:</span>
+      <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+        <span class="demo-chip" onclick="preFillId('GK104523')">GK104523 (Banarasi Saree)</span>
+        <span class="demo-chip" onclick="preFillId('GK105812')">GK105812 (Brass Lamp)</span>
+        <span class="demo-chip" onclick="preFillId('GK106908')">GK106908 (Terracotta Pots)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE CONTAINER -->
+<section class="section" style="background:var(--clr-surface);padding-top:0">
+  <div class="container">
+    <div id="track-result" style="display:none">
+      <!-- Generated dynamically in js/negotiate.js -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/negotiate.js"></script>
+
+<script>
+function preFillId(id) {
+  const input = document.getElementById('track-input');
+  if (input) {
+    input.value = id;
+    document.getElementById('track-form').dispatchEvent(new Event('submit'));
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const params = new URLSearchParams(window.location.search);
+  const oId = params.get('orderId');
+  if (oId) {
+    preFillId(oId);
+  }
+});
+</script>
+</body>
+</html>

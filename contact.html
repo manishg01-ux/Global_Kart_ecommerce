@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — GlobalKart</title>
+  <meta name="description" content="Reach out to GlobalKart for buyer, seller, B2B wholesale export, or general support inquiries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      padding: 5rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    
+    .contact-card-sidebar {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .contact-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .contact-tab-btn {
+      padding: 1rem 1.25rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+    .contact-tab-btn.active {
+      color: var(--clr-primary);
+      border-bottom-color: var(--clr-primary);
+      font-weight: 700;
+    }
+    
+    .map-placeholder {
+      height: 200px;
+      background: var(--clr-surface-2);
+      border: 1px dashed var(--clr-border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link active">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Contact GlobalKart</h1>
+    <p>Reach out to our sourcing specialists, support teams, or exporter verification desk.</p>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<section class="section" style="background:var(--clr-surface); min-height:75vh">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- LEFT: FORM CARD -->
+      <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border);box-shadow:var(--shadow-md)">
+        <div class="contact-tabs">
+          <button class="contact-tab-btn active" data-panel="panel-biz">Business Inquiry</button>
+          <button class="contact-tab-btn" data-panel="panel-exp">Export Sourcing</button>
+          <button class="contact-tab-btn" data-panel="panel-sel">Seller Registration</button>
+          <button class="contact-tab-btn" data-panel="panel-sup">Customer Support</button>
+        </div>
+
+        <div class="contact-panels">
+          <form onsubmit="handleContactSubmit(event)" id="panel-biz" class="contact-panel">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:1.5rem">Business wholesale partnering</h3>
+            <div class="grid-2" style="margin-bottom:1rem">
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Full Name</label>
+                <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Email</label>
+                <input type="email" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Subject</label>
+              <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Your Inquiry</label>
+              <textarea rows="5" required placeholder="Write details about bulk orders, pricing agreements, or corporate licensing..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Send Business Inquiry</button>
+          </form>
+          
+          <form onsubmit="handleContactSubmit(event)" id="panel-exp" class="contact-panel" style="display:none">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:1.5rem">Export &amp; Logistics Sourcing desk</h3>
+            <div class="grid-2" style="margin-bottom:1rem">
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Contact Name</label>
+                <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Target Destination Country</label>
+                <input type="text" required placeholder="e.g. USA, Canada" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Detail Cargo Sourcing Logistics Requests</label>
+              <textarea rows="5" required placeholder="Mention volume requirements, seaport preferences, custom clearance needs..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Submit Sourcing Request</button>
+          </form>
+
+          <form onsubmit="handleContactSubmit(event)" id="panel-sel" class="contact-panel" style="display:none">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:1.5rem">MSME &amp; Artisan onboarding registration help</h3>
+            <div class="grid-2" style="margin-bottom:1rem">
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Entity Name</label>
+                <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Artisan/Owner Contact Name</label>
+                <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Craft / Organic category specialty</label>
+              <input type="text" required placeholder="e.g. Clay Pottery, Silk Weaving" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Request Onboarding Help</button>
+          </form>
+
+          <form onsubmit="handleContactSubmit(event)" id="panel-sup" class="contact-panel" style="display:none">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:1.5rem">Buyer &amp; Order Support Desk</h3>
+            <div class="grid-2" style="margin-bottom:1rem">
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Your Name</label>
+                <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+              <div>
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Order Sourcing ID (optional)</label>
+                <input type="text" placeholder="e.g. GK104523" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+              </div>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Describe Support Request</label>
+              <textarea rows="5" required placeholder="Write details about order transit issues, payment validation problems, or refund assistance..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Send Support Request</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT: SIDEBAR -->
+      <aside class="contact-card-sidebar">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:1.5rem">GlobalKart HQ</h3>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;font-size:var(--fs-sm)">
+          <div>
+            <strong style="display:block;color:var(--clr-primary);text-transform:uppercase;font-size:var(--fs-xs);letter-spacing:0.04em">Corporate Address</strong>
+            <span>102, Green Arcade, Residency Road,<br />Bengaluru, Karnataka 560025, India</span>
+          </div>
+          <div>
+            <strong style="display:block;color:var(--clr-primary);text-transform:uppercase;font-size:var(--fs-xs);letter-spacing:0.04em">Direct Sourcing Email</strong>
+            <span>exports@globalkart.com</span>
+          </div>
+          <div>
+            <strong style="display:block;color:var(--clr-primary);text-transform:uppercase;font-size:var(--fs-xs);letter-spacing:0.04em">Partner Hotline</strong>
+            <span>+91 80 4938 2901 (General Sourcing Desk)</span>
+          </div>
+          <div>
+            <strong style="display:block;color:var(--clr-primary);text-transform:uppercase;font-size:var(--fs-xs);letter-spacing:0.04em">Business Sourcing Hours</strong>
+            <span>Monday - Friday: 9:00 AM - 6:00 PM IST</span>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <span style="font-size:2rem;margin-bottom:.5rem">🗺️</span>
+          <strong>GlobalKart HQ</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Bengaluru, India</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.contact-tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.contact-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const panelId = btn.dataset.panel;
+      document.querySelectorAll('.contact-panel').forEach(p => p.style.display = 'none');
+      document.getElementById(panelId).style.display = 'block';
+    });
+  });
+});
+
+function handleContactSubmit(e) {
+  e.preventDefault();
+  gkToast('Inquiry Submitted', 'Your inquiry has been successfully received. We will respond within 24 business hours.', 'success');
+  e.target.reset();
+}
+</script>
+</body>
+</html>

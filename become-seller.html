@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become a Seller — GlobalKart</title>
+  <meta name="description" content="Sell globally with GlobalKart. Empowering Indian MSMEs, artisans, and wholesale exporters with global shipping tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-dark) 100%);
+      padding: 5rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    
+    .wizard-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--clr-border);
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      position: relative;
+    }
+    .step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 15px; left: 10%; right: 10%;
+      height: 2px;
+      background: var(--clr-border);
+      z-index: 1;
+    }
+    .indicator-step {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--clr-text-muted);
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s;
+    }
+    .indicator-step.active {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary);
+      color: white;
+      box-shadow: var(--shadow-green);
+    }
+    .indicator-step.done {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary-pale);
+      color: var(--clr-primary);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link active">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link active">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Sell Globally with GlobalKart</h1>
+    <p>Empowering 200+ verified sellers across 30+ Indian states exporting 5,000+ authentic crafts worldwide.</p>
+  </div>
+</section>
+
+<!-- WHY SELL SECTION -->
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Grow With Us</span>
+      <h2 class="section-title">Why Onboard on GlobalKart?</h2>
+      <p class="section-subtitle">We remove cross-border friction so you focus purely on craftsmanship and manufacturing excellence.</p>
+    </div>
+    <div class="grid-4 stagger-children">
+      <div class="advantage-card">
+        <div class="advantage-icon">🌍</div>
+        <div class="advantage-title">40+ Export Markets</div>
+        <p class="advantage-text">Reach bulk trade buyers in US, Europe, Middle East, and Australia easily.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">💸</div>
+        <div class="advantage-title">Secure Quote Bids</div>
+        <p class="advantage-text">Receive customized price quotes. Accept, decline, or counter in real-time.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">📦</div>
+        <div class="advantage-title">Full Logistics Desk</div>
+        <p class="advantage-text">Door-to-door shipping assistance, custom paperwork, and seaport forwarding checks.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🪙</div>
+        <div class="advantage-title">INR Conversion Settlement</div>
+        <p class="advantage-text">Buyers pay in local currency (USD, EUR, etc.), and we settle directly into your bank in INR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLER REGISTRATION WIZARD -->
+<section class="section" style="background:var(--clr-surface); border-top:1px solid var(--clr-border)">
+  <div class="container">
+    <div class="step-indicator">
+      <div class="indicator-step active" id="ind-1">1</div>
+      <div class="indicator-step" id="ind-2">2</div>
+      <div class="indicator-step" id="ind-3">3</div>
+      <div class="indicator-step" id="ind-4">4</div>
+    </div>
+
+    <div class="wizard-card">
+      <!-- STEP 1: Business Info -->
+      <div class="wizard-step" id="step-1">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Business Info</h3>
+        <div class="grid-2" style="margin-bottom:1rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Name</label>
+            <input type="text" id="biz-name" required placeholder="Enter firm name" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Owner / Representative Name</label>
+            <input type="text" id="biz-owner" required placeholder="Enter contact name" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:1rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Type</label>
+            <select id="biz-type" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)">
+              <option value="MSME">Registered MSME</option>
+              <option value="Manufacturer">Manufacturer Cooperative</option>
+              <option value="Exporter">Wholesale Exporter</option>
+              <option value="Artisan">Individual Artisan / Craftsperson</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">GSTIN Number (optional)</label>
+            <input type="text" id="biz-gst" placeholder="e.g. 29AAAAA1111A1Z1" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:1.5rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">City</label>
+            <input type="text" id="biz-city" required placeholder="e.g. Jaipur" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">State</label>
+            <input type="text" id="biz-state" required placeholder="e.g. Rajasthan" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+        </div>
+        <button onclick="goWizardStep(2)" class="btn btn-primary w-full">Next: Product Details</button>
+      </div>
+
+      <!-- STEP 2: Products -->
+      <div class="wizard-step" id="step-2" style="display:none">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Products Category</h3>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Primary Category</label>
+          <select id="biz-cat" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)">
+            <option value="handloom">Handloom &amp; Textiles</option>
+            <option value="brass">Brass &amp; Metal Artifacts</option>
+            <option value="pottery">Pottery &amp; Terracotta</option>
+            <option value="woodcraft">Wooden Carvings</option>
+            <option value="jewelry">Jewelry</option>
+            <option value="spices">Organic Spices &amp; Tea</option>
+          </select>
+        </div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Description of Main Products</label>
+          <textarea id="biz-desc" rows="3" required placeholder="Describe what items you craft or source (e.g., silk stoles, terracotta vases)..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+        </div>
+        <div class="grid-2" style="margin-bottom:1.5rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Approximate Inventory / Month</label>
+            <input type="text" id="biz-qty" required placeholder="e.g. 500 units" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Prior Export Experience?</label>
+            <select id="biz-exp" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)">
+              <option value="No">No prior export experience</option>
+              <option value="Yes">Yes, we export globally</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <button onclick="goWizardStep(1)" class="btn btn-outline w-full">Back</button>
+          <button onclick="goWizardStep(3)" class="btn btn-primary w-full">Next: Documents</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Documents -->
+      <div class="wizard-step" id="step-3" style="display:none">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Verification Documents</h3>
+        <div class="grid-2" style="margin-bottom:1rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business registration certificate</label>
+            <input type="file" style="width:100%;padding:.4rem;font-size:var(--fs-sm)" />
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Owner ID Proof (PAN / Aadhaar)</label>
+            <input type="file" style="width:100%;padding:.4rem;font-size:var(--fs-sm)" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:1.5rem">
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Bank Account Number</label>
+            <input type="text" id="bank-acc" required placeholder="Enter account number" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+          <div>
+            <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Bank IFSC Code</label>
+            <input type="text" id="bank-ifsc" required placeholder="IFSC Code (e.g. SBIN0001021)" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <button onclick="goWizardStep(2)" class="btn btn-outline w-full">Back</button>
+          <button onclick="goWizardStep(4)" class="btn btn-primary w-full">Next: Review</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Review -->
+      <div class="wizard-step" id="step-4" style="display:none">
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Review Application</h3>
+        <div style="background:var(--clr-surface);border-radius:var(--radius-md);padding:1.5rem;border:1px solid var(--clr-border);margin-bottom:2rem;font-size:var(--fs-sm)">
+          <div style="margin-bottom:.75rem"><strong>Firm Name:</strong> <span id="rev-name">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Owner Name:</strong> <span id="rev-owner">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Business Type:</strong> <span id="rev-type">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Location:</strong> <span id="rev-loc">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Target Category:</strong> <span id="rev-cat">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Inventory Volume:</strong> <span id="rev-qty">-</span></div>
+          <div style="margin-bottom:.75rem"><strong>Settlement IFSC:</strong> <span id="rev-ifsc">-</span></div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <button onclick="goWizardStep(3)" class="btn btn-outline w-full">Back</button>
+          <button onclick="submitSellerApplication()" class="btn btn-accent w-full">Submit Application</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS STEP -->
+      <div class="wizard-step" id="step-success" style="display:none; text-align:center">
+        <span style="font-size:4rem;display:block;margin-bottom:1rem">🎉</span>
+        <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--clr-primary);margin-bottom:.5rem">Application Submitted!</h3>
+        <p style="color:var(--clr-text-muted);margin-bottom:2rem">Our verification desk will audit your registration files and business credentials. We will contact you within 2-3 business days.</p>
+        <a href="index.html" class="btn btn-primary">Return to Homepage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLER STORIES / IMPACT -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Empowerment</span>
+      <h2 class="section-title">Seller Success Stories</h2>
+      <p class="section-subtitle">Real stories of local Indian entrepreneurs and artisans reaching global scale.</p>
+    </div>
+    <div class="chip-scroll reveal" id="seller-stories-carousel" style="gap:2rem">
+      <!-- Generated dynamically in script -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Render seller success stories
+  const carousel = document.getElementById('seller-stories-carousel');
+  if (carousel) {
+    carousel.innerHTML = GK_IMPACT.map(item => `
+      <div class="impact-card" style="flex:0 0 350px;background:white;border-radius:var(--radius-xl);border:1px solid var(--clr-border);overflow:hidden;box-shadow:var(--shadow-sm)">
+        <img src="${item.image}" alt="${item.artisan}" style="width:100%;height:220px;object-fit:cover" />
+        <div style="padding:1.5rem">
+          <span style="font-size:var(--fs-xs);background:var(--clr-primary-pale);color:var(--clr-primary);padding:.25rem .75rem;border-radius:var(--radius-pill);font-weight:600">${item.location}</span>
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin:.75rem 0 .5rem">${item.title}</h3>
+          <p style="font-size:var(--fs-sm);color:var(--clr-text-muted);line-height:1.6;margin-bottom:1rem">"${item.quote}"</p>
+          <div style="font-size:var(--fs-xs);font-weight:700;color:var(--clr-accent-dark)">— ${item.artisan}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+});
+
+function goWizardStep(stepNum) {
+  // Hide all wizard-steps
+  document.querySelectorAll('.wizard-step').forEach(step => {
+    step.style.display = 'none';
+  });
+  // Show target step
+  document.getElementById(`step-${stepNum}`).style.display = 'block';
+  
+  // Update indicator active/done states
+  for (let i = 1; i <= 4; i++) {
+    const ind = document.getElementById(`ind-${i}`);
+    if (i < stepNum) {
+      ind.className = 'indicator-step done';
+    } else if (i === stepNum) {
+      ind.className = 'indicator-step active';
+    } else {
+      ind.className = 'indicator-step';
+    }
+  }
+  
+  // Populate review step if we are on step 4
+  if (stepNum === 4) {
+    document.getElementById('rev-name').textContent = document.getElementById('biz-name').value || '-';
+    document.getElementById('rev-owner').textContent = document.getElementById('biz-owner').value || '-';
+    document.getElementById('rev-type').textContent = document.getElementById('biz-type').value || '-';
+    document.getElementById('rev-loc').textContent = `${document.getElementById('biz-city').value || '-'}, ${document.getElementById('biz-state').value || '-'}`;
+    document.getElementById('rev-cat').textContent = document.getElementById('biz-cat').value || '-';
+    document.getElementById('rev-qty').textContent = document.getElementById('biz-qty').value || '-';
+    document.getElementById('rev-ifsc').textContent = document.getElementById('bank-ifsc').value || '-';
+  }
+}
+
+function submitSellerApplication() {
+  document.getElementById('step-4').style.display = 'none';
+  document.getElementById('step-success').style.display = 'block';
+  document.querySelector('.step-indicator').style.display = 'none';
+  gkToast('Application Submitted', 'Your seller registration has been received.', 'success');
+}
+</script>
+</body>
+</html>

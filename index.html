@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalKart — Premium B2B & B2C Ecommerce Marketplace for Indian Crafts</title>
+  <meta name="description" content="GlobalKart is a premium B2B and B2C marketplace enabling Indian artisans, MSMEs, and wholesalers to showcase and sell authentic Indian products globally." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    /* Custom hero section styling */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #3D9966 0%, #2E7D52 100%);
+      padding: 8rem 0 6rem;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(203,162,56,0.15) 0%, transparent 50%),
+                  url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 0l10 10-10 10L0 10z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title span {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 6px;
+      width: 100%;
+      height: 8px;
+      background: var(--clr-accent);
+      z-index: -1;
+      opacity: 0.8;
+      border-radius: 4px;
+    }
+    .hero-subtitle {
+      font-size: var(--fs-xl);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-2xl);
+      animation: float 6s ease-in-out infinite;
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.7);
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    /* Category slider section */
+    .chip-scroll {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem 1.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Heritage section styling */
+    .heritage-section {
+      background: var(--clr-dark);
+      padding: 6rem 0;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .heritage-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 80%, rgba(61,153,102,0.15) 0%, transparent 60%);
+    }
+    .heritage-glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-2xl);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .map-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .map-svg {
+      max-height: 100%;
+      width: auto;
+    }
+    .map-pulse {
+      animation: pulse-dot 2s infinite;
+      fill: var(--clr-accent);
+    }
+    @keyframes pulse-dot {
+      0% { r: 5px; opacity: 1; }
+      100% { r: 15px; opacity: 0; }
+    }
+    .heritage-stats {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .h-stat-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .h-stat-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 700;
+      color: var(--clr-accent);
+    }
+    .h-stat-lbl {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+      .hero-subtitle { margin-inline: auto; }
+      .hero-image { max-width: 80%; }
+      .heritage-glass-panel { grid-template-columns: 1fr; gap: 3rem; padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link active">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal-left">
+        <h1 class="hero-title">Export <span>Indian Craftsmanship</span> Worldwide</h1>
+        <p class="hero-subtitle">Authentic Indian products delivered globally from trusted local sellers. Experience fair pricing, Direct-to-Consumer sourcing, and custom negotiation tools.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="products.html" class="btn btn-accent btn-lg">Explore Products</a>
+          <a href="become-seller.html" class="btn btn-outline-white btn-lg">Become a Seller</a>
+        </div>
+      </div>
+      <div class="hero-image-wrap reveal-right">
+        <img src="assets/images/hero_banner.png" alt="Indian Handicrafts Export" class="hero-image" />
+      </div>
+    </div>
+  </div>
+  <span class="scroll-indicator" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">↓</span>
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section class="section" id="categories-section" style="background:white;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Categories</span>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Discover curated collections of traditional Indian handicrafts, organic goods, and textiles.</p>
+    </div>
+    
+    <div class="chip-scroll reveal">
+      <button class="category-chip active" data-category="">All Categories</button>
+      <button class="category-chip" data-category="handloom">Handloom</button>
+      <button class="category-chip" data-category="brass">Brass Artifacts</button>
+      <button class="category-chip" data-category="pottery">Pottery & Terracotta</button>
+      <button class="category-chip" data-category="woodcraft">Wooden Carvings</button>
+      <button class="category-chip" data-category="jewelry">Jewelry</button>
+      <button class="category-chip" data-category="organic-tea">Tea & Coffee</button>
+      <button class="category-chip" data-category="spices">Spices</button>
+    </div>
+
+    <div class="grid-6 reveal" id="categories-grid" style="margin-top:2rem">
+      <!-- Generated in script -->
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COLLECTIONS (Bento Grid) -->
+<section class="section" style="background:var(--clr-surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Curated</span>
+      <h2 class="section-title">Featured Collections</h2>
+      <p class="section-subtitle">Explore editorial guides highlighting rich regional traditions and masterful craftsmanship.</p>
+    </div>
+    <div class="bento-grid reveal">
+      <!-- 1 large card + 4 smaller cards -->
+      <a href="collections.html" class="bento-card span-2 span-row-2">
+        <img src="assets/images/hero_banner.png" alt="Imperial Banarasi Heritage" />
+        <div class="bento-card-overlay">
+          <span class="bento-card-tag">Artisan Weaves</span>
+          <h3 class="bento-card-title">Imperial Banarasi Heritage</h3>
+          <span class="btn btn-accent btn-sm">Shop Now</span>
+        </div>
+      </a>
+      <a href="collections.html" class="bento-card">
+        <img src="assets/images/brass_lamp.png" alt="Sacred Brass Lamps" />
+        <div class="bento-card-overlay">
+          <span class="bento-card-tag">Metal Works</span>
+          <h3 class="bento-card-title">Sacred Brass Lamps</h3>
+          <span class="btn btn-accent btn-sm">Explore</span>
+        </div>
+      </a>
+      <a href="collections.html" class="bento-card">
+        <img src="assets/images/banarasi_saree.png" alt="Banarasi Silk Weaves" />
+        <div class="bento-card-overlay">
+          <span class="bento-card-tag">Silk</span>
+          <h3 class="bento-card-title">Pure Silk Collection</h3>
+          <span class="btn btn-accent btn-sm">Explore</span>
+        </div>
+      </a>
+      <a href="collections.html" class="bento-card">
+        <img src="assets/images/terracotta_pot.png" alt="Terracotta Garden Pottery" />
+        <div class="bento-card-overlay">
+          <span class="bento-card-tag">Clay Craft</span>
+          <h3 class="bento-card-title">Terracotta Pottery</h3>
+          <span class="btn btn-accent btn-sm">Explore</span>
+        </div>
+      </a>
+      <a href="collections.html" class="bento-card">
+        <img src="assets/images/wooden_elephant.png" alt="Handcarved Woodwork" />
+        <div class="bento-card-overlay">
+          <span class="bento-card-tag">Woodcraft</span>
+          <h3 class="bento-card-title">Wooden Statues</h3>
+          <span class="btn btn-accent btn-sm">Explore</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR PRODUCTS -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem">
+      <div>
+        <span class="section-label">Best Sellers</span>
+        <h2 class="section-title">Popular Products</h2>
+      </div>
+      <a href="products.html" class="btn btn-outline">View All Products</a>
+    </div>
+    <div class="grid-4" id="products-grid" style="margin-top:2rem">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- TOP SELLERS -->
+<section class="section" style="background:var(--clr-surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Partners</span>
+      <h2 class="section-title">Top Export Sellers</h2>
+      <p class="section-subtitle">Meet the master craftsmen and verified exporters connecting directly to buyers.</p>
+    </div>
+    <div class="grid-4 reveal" id="sellers-grid" style="margin-top:2rem">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- MARKETPLACE STATISTICS (Band) -->
+<section class="stats-band">
+  <div class="container">
+    <div class="grid-4" style="gap:0">
+      <div class="stat-item" style="border-right:1px solid rgba(255,255,255,0.1);padding:1rem">
+        <span class="stat-number" data-target="5000" data-suffix="+">0+</span>
+        <span class="stat-label">Products Sourced</span>
+      </div>
+      <div class="stat-item" style="border-right:1px solid rgba(255,255,255,0.1);padding:1rem">
+        <span class="stat-number" data-target="200" data-suffix="+">0+</span>
+        <span class="stat-label">Verified Exporters</span>
+      </div>
+      <div class="stat-item" style="border-right:1px solid rgba(255,255,255,0.1);padding:1rem">
+        <span class="stat-number" data-target="42" data-suffix="">0</span>
+        <span class="stat-label">Countries Shipped</span>
+      </div>
+      <div class="stat-item" style="padding:1rem">
+        <span class="stat-number" data-target="98" data-suffix="%">0%</span>
+        <span class="stat-label">On-time Delivery Rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HANDCRAFTED HERITAGE -->
+<section class="heritage-section">
+  <div class="container">
+    <div class="heritage-glass-panel reveal">
+      <div>
+        <span class="section-label" style="color:var(--clr-accent)">Empowerment Map</span>
+        <h2 class="section-title" style="color:white;font-family:var(--font-display);font-size:var(--fs-4xl);margin-bottom:1.5rem">Our Heritage Ecosystem</h2>
+        <p style="color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:2rem">GlobalKart partners directly with artisan cooperatives and micro-enterprises across 30+ Indian states. By digitizing regional crafts, we guarantee authenticity, support local families, and preserve India's cultural heritage.</p>
+        
+        <div style="margin-top:2rem">
+          <span style="font-size:var(--fs-sm);font-weight:600;text-transform:uppercase;color:rgba(255,255,255,0.5);display:block;margin-bottom:1rem">Artisan Cooperatives Growth</span>
+          <div class="bar-chart" style="height:120px;display:flex;align-items:flex-end;gap:1.5rem">
+            <div class="bar" style="height: 25%; --bar-height: 25%" title="2021: 80 Coops"></div>
+            <div class="bar" style="height: 45%; --bar-height: 45%" title="2022: 150 Coops"></div>
+            <div class="bar" style="height: 65%; --bar-height: 65%" title="2023: 240 Coops"></div>
+            <div class="bar" style="height: 85%; --bar-height: 85%" title="2024: 310 Coops"></div>
+            <div class="bar" style="height: 100%; --bar-height: 100%" title="2025: 420 Coops"></div>
+          </div>
+          <div class="bar-labels" style="display:flex;justify-content:space-between;margin-top:0.5rem">
+            <span class="bar-label">2021</span>
+            <span class="bar-label">2022</span>
+            <span class="bar-label">2023</span>
+            <span class="bar-label">2024</span>
+            <span class="bar-label">2025</span>
+          </div>
+        </div>
+
+        <div class="heritage-stats">
+          <div class="h-stat-card">
+            <span class="h-stat-num">30+</span>
+            <span class="h-stat-lbl">States Reached</span>
+          </div>
+          <div class="h-stat-card">
+            <span class="h-stat-num">300+</span>
+            <span class="h-stat-lbl">Cooperatives</span>
+          </div>
+          <div class="h-stat-card">
+            <span class="h-stat-num">+400%</span>
+            <span class="h-stat-lbl">Artisan Growth</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="map-container">
+        <!-- SVG Map of India with glowing cities -->
+        <svg class="map-svg" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stylized simple India shape -->
+          <path d="M180 50 L200 70 L210 90 L220 110 L230 130 L220 150 L240 160 L260 150 L280 160 L290 180 L310 185 L320 200 L300 210 L280 200 L260 210 L250 230 L240 250 L230 270 L220 290 L210 320 L198 350 L195 380 L188 410 L180 430 L170 380 L165 350 L160 320 L150 290 L140 275 L120 270 L100 260 L80 255 L65 240 L50 230 L55 210 L70 200 L90 195 L110 190 L120 170 L130 150 L140 130 L150 110 L160 90 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+          
+          <!-- Varanasi -->
+          <circle cx="210" cy="180" r="4" fill="var(--clr-accent)" />
+          <circle class="map-pulse" cx="210" cy="180" r="4" />
+          <text x="218" y="184" fill="white" font-size="10" font-family="Inter" font-weight="600">Varanasi</text>
+
+          <!-- Jaipur -->
+          <circle cx="130" cy="150" r="4" fill="var(--clr-accent)" />
+          <circle class="map-pulse" cx="130" cy="150" r="4" />
+          <text x="100" y="154" fill="white" font-size="10" font-family="Inter" font-weight="600">Jaipur</text>
+
+          <!-- Bengaluru -->
+          <circle cx="170" cy="350" r="4" fill="var(--clr-accent)" />
+          <circle class="map-pulse" cx="170" cy="350" r="4" />
+          <text x="178" y="354" fill="white" font-size="10" font-family="Inter" font-weight="600">Bengaluru</text>
+
+          <!-- Kolkata -->
+          <circle cx="270" cy="210" r="4" fill="var(--clr-accent)" />
+          <circle class="map-pulse" cx="270" cy="210" r="4" />
+          <text x="278" y="214" fill="white" font-size="10" font-family="Inter" font-weight="600">Kolkata</text>
+
+          <!-- Mumbai -->
+          <circle cx="100" cy="260" r="4" fill="var(--clr-accent)" />
+          <circle class="map-pulse" cx="100" cy="260" r="4" />
+          <text x="108" y="264" fill="white" font-size="10" font-family="Inter" font-weight="600">Mumbai</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="section" style="background:var(--clr-primary-dark);color:white">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" style="color:var(--clr-accent-light)">Why Us</span>
+      <h2 class="section-title" style="color:white">The GlobalKart Advantage</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.7)">How we empower both international wholesale buyers and Indian local sellers.</p>
+    </div>
+    <div class="grid-5 stagger-children">
+      <div class="advantage-card" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);color:white">
+        <div class="advantage-icon">🌾</div>
+        <div class="advantage-title" style="color:white">Direct-to-Consumer</div>
+        <p class="advantage-text" style="color:rgba(255,255,255,0.7)">No brokers, no middlemen. We connect you directly with Indian artisans for high-margin, transparent trade.</p>
+      </div>
+      <div class="advantage-card" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);color:white">
+        <div class="advantage-icon">💰</div>
+        <div class="advantage-title" style="color:white">Fair Pricing</div>
+        <p class="advantage-text" style="color:rgba(255,255,255,0.7)">Submit quote negotiation offers directly for quantity discounts. Agree on a mutually beneficial price.</p>
+      </div>
+      <div class="advantage-card" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);color:white">
+        <div class="advantage-icon">🤝</div>
+        <div class="advantage-title" style="color:white">Community Impact</div>
+        <p class="advantage-text" style="color:rgba(255,255,255,0.7)">Every sale helps sustain standard weaver and artisan livelihoods and contributes directly to local communities.</p>
+      </div>
+      <div class="advantage-card" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);color:white">
+        <div class="advantage-icon">🌍</div>
+        <div class="advantage-title" style="color:white">Global Logistics</div>
+        <p class="advantage-text" style="color:rgba(255,255,255,0.7)">We manage international customs, logistics, and documentation, ensuring seamless door-to-door delivery.</p>
+      </div>
+      <div class="advantage-card" style="background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.08);color:white">
+        <div class="advantage-icon">✅</div>
+        <div class="advantage-title" style="color:white">Verified Sellers</div>
+        <p class="advantage-text" style="color:rgba(255,255,255,0.7)">We background-check all listed entities and coordinate strict sample validation for absolute peace of mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STORIES -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Empowerment</span>
+      <h2 class="section-title">Impact Stories</h2>
+      <p class="section-subtitle">Real stories of local Indian entrepreneurs and artisans reaching global scale.</p>
+    </div>
+    
+    <div class="chip-scroll reveal" id="impact-carousel" style="gap:2rem">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER TESTIMONIALS -->
+<section class="section" style="background:var(--clr-surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title">What Global Buyers Say</h2>
+      <p class="section-subtitle">Read reviews from boutiques, interior decorators, and wholesalers worldwide.</p>
+    </div>
+    <div class="grid-3 reveal" id="reviews-grid">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <span class="newsletter-icon">📨</span>
+      <h2 class="newsletter-title">Subscribe to Sourcing Intelligence</h2>
+      <p class="newsletter-subtitle">Join 5,000+ international buyers receiving custom catalog updates, artisan profiles, and trade discounts.</p>
+      <form onsubmit="event.preventDefault();gkToast('Subscription Confirmed','Thank you for joining our newsletter.','success')" class="newsletter-form">
+        <input type="email" placeholder="Enter your business email" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" title="Facebook">f</a>
+          <a href="#" class="footer-social-link" title="Instagram">📸</a>
+          <a href="#" class="footer-social-link" title="LinkedIn">in</a>
+          <a href="#" class="footer-social-link" title="Twitter">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Render Categories (first 6)
+  const catGrid = document.getElementById('categories-grid');
+  if (catGrid) {
+    catGrid.innerHTML = GK_CATEGORIES.slice(0, 6).map(c => `
+      <a href="products.html?category=${c.id}" class="category-card" style="background-image: url('${c.image}')">
+        <div class="category-card-overlay">
+          <span style="font-size: 2rem; margin-bottom: 0.5rem; display: block">${c.icon}</span>
+          <h3 class="category-card-name">${c.name}</h3>
+          <span class="category-card-count">${c.count} Products</span>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  // Render Popular Products (first 8)
+  const prodGrid = document.getElementById('products-grid');
+  if (prodGrid) {
+    prodGrid.innerHTML = GK_PRODUCTS.slice(0, 8).map(gkProductCardHTML).join('');
+  }
+
+  // Render Top Sellers (first 4)
+  const sellersGrid = document.getElementById('sellers-grid');
+  if (sellersGrid) {
+    sellersGrid.innerHTML = GK_SELLERS.slice(0, 4).map(s => `
+      <div class="seller-card">
+        <div style="position:relative">
+          <img src="${s.avatar}" alt="${s.name}" class="seller-avatar-large" style="width:100%;height:200px;object-fit:cover;border-radius:var(--radius-lg)" />
+          ${s.verified ? '<span class="seller-badge" style="position:absolute;top:10px;right:10px">✓ Verified</span>' : ''}
+        </div>
+        <div style="padding:1.5rem">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-lg);margin-bottom:.25rem">${s.name}</h3>
+          <span style="color:var(--clr-text-muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:0.04em">${s.company}</span>
+          <p style="font-size:var(--fs-sm);color:var(--clr-text-muted);margin:1rem 0;line-height:1.6">${s.bio.substring(0, 100)}...</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--clr-border);padding-top:1rem;margin-top:1rem">
+            <div>
+              <span style="font-weight:700;color:var(--clr-primary)">★ ${s.rating}</span>
+              <span style="color:var(--clr-text-muted);font-size:var(--fs-xs)">(${s.reviews})</span>
+            </div>
+            <a href="seller-profile.html?id=${s.id}" class="btn btn-ghost btn-sm">View Profile</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Render Impact Stories
+  const impactCarousel = document.getElementById('impact-carousel');
+  if (impactCarousel) {
+    impactCarousel.innerHTML = GK_IMPACT.map(item => `
+      <div class="impact-card" style="flex:0 0 350px;background:white;border-radius:var(--radius-xl);border:1px solid var(--clr-border);overflow:hidden;box-shadow:var(--shadow-sm)">
+        <img src="${item.image}" alt="${item.artisan}" style="width:100%;height:220px;object-fit:cover" />
+        <div style="padding:1.5rem">
+          <span style="font-size:var(--fs-xs);background:var(--clr-primary-pale);color:var(--clr-primary);padding:.25rem .75rem;border-radius:var(--radius-pill);font-weight:600">${item.location}</span>
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin:.75rem 0 .5rem">${item.title}</h3>
+          <p style="font-size:var(--fs-sm);color:var(--clr-text-muted);line-height:1.6;margin-bottom:1rem">"${item.quote}"</p>
+          <div style="font-size:var(--fs-xs);font-weight:700;color:var(--clr-accent-dark)">— ${item.artisan}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Render Testimonials (first 3 reviews)
+  const reviewsGrid = document.getElementById('reviews-grid');
+  if (reviewsGrid) {
+    reviewsGrid.innerHTML = GK_REVIEWS.slice(0, 3).map(r => `
+      <div class="review-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <span style="font-size:var(--fs-sm);font-weight:600">${r.buyerName}</span>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">📍 ${r.country}</span>
+        </div>
+        <div style="color:var(--clr-accent);margin-bottom:.5rem">${'★'.repeat(r.rating)}</div>
+        <p style="font-size:var(--fs-sm);color:var(--clr-text);line-height:1.6">"${r.comment}"</p>
+      </div>
+    `).join('');
+  }
+
+  // Init wishlist buttons
+  if (typeof initWishlistButtons === 'function') initWishlistButtons();
+
+  // Statistics Counter Animation
+  const counters = document.querySelectorAll('.stat-number[data-target]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+        entry.target.classList.add('counted');
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = (current >= 1000
+            ? Math.floor(current).toLocaleString('en-IN')
+            : Math.floor(current)) + suffix;
+          if (current >= target) clearInterval(timer);
+        }, 16);
+      }
+    });
+  }, { threshold: 0.2 });
+  counters.forEach(c => observer.observe(c));
+
+  // Category chip filtering behavior in home products grid (mock)
+  document.querySelectorAll('.category-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const category = chip.dataset.category;
+      let filtered = GK_PRODUCTS;
+      if (category) {
+        filtered = GK_PRODUCTS.filter(p => p.category === category);
+      }
+      prodGrid.innerHTML = filtered.slice(0, 8).map(gkProductCardHTML).join('');
+      if (typeof initWishlistButtons === 'function') initWishlistButtons();
+      if (typeof gkInitReveal === 'function') gkInitReveal();
+    });
+  });
+
+  // Trigger initial reveal registration for dynamically rendered content
+  if (typeof gkInitReveal === 'function') gkInitReveal();
+});
+</script>
+</body>
+</html>

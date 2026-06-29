@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — GlobalKart</title>
+  <meta name="description" content="Access your GlobalKart buyer or exporter account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(203,162,56,0.15) 0%, transparent 40%),
+                  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='2' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .auth-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: 3rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-2xl);
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div style="margin-bottom: 2rem">
+      <a href="index.html" class="nav-logo" style="justify-content:center; margin-bottom: 1rem">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text" style="color:var(--clr-dark)">Global<span>Kart</span></span>
+      </a>
+      <h2 style="font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:800;color:var(--clr-dark);margin-bottom:.5rem">Welcome Back</h2>
+      <p style="color:var(--clr-text-muted);font-size:var(--fs-sm)">Access your global sourcing and exporter account</p>
+    </div>
+
+    <form onsubmit="handleLogin(event)" style="text-align:left">
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Business Email</label>
+        <input type="email" required placeholder="you@company.com" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem">
+          <label style="font-size:var(--fs-xs);font-weight:600">Password</label>
+          <a href="#" onclick="event.preventDefault(); gkToast('Reset Link Sent', 'If the email exists, a password reset link has been dispatched.', 'success')" style="font-size:var(--fs-xs);color:var(--clr-primary);font-weight:600">Forgot Password?</a>
+        </div>
+        <input type="password" required placeholder="••••••••" style="width:100%;padding:.75rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);outline:none;font-size:var(--fs-sm)" />
+      </div>
+      
+      <button type="submit" class="btn btn-primary w-full btn-lg" style="margin-bottom:1.5rem">Log In</button>
+      
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;color:var(--clr-text-muted);font-size:var(--fs-xs);text-transform:uppercase">
+        <div style="flex:1;height:1px;background:var(--clr-border)"></div>
+        <span>or continue with</span>
+        <div style="flex:1;height:1px;background:var(--clr-border)"></div>
+      </div>
+      
+      <div style="display:flex;gap:1rem;margin-bottom:2rem">
+        <button type="button" class="btn btn-outline" style="flex:1;padding:.6rem;text-align:center;font-size:var(--fs-sm)">Google 🔵</button>
+        <button type="button" class="btn btn-outline" style="flex:1;padding:.6rem;text-align:center;font-size:var(--fs-sm)">Facebook 👤</button>
+      </div>
+
+      <div style="text-align:center;font-size:var(--fs-sm);color:var(--clr-text-muted)">
+        Don't have an account? <a href="signup.html" style="color:var(--clr-primary);font-weight:700">Sign Up</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  gkToast('Login Successful!', 'Redirecting you to the workspace...', 'success');
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 1500);
+}
+</script>
+</body>
+</html>

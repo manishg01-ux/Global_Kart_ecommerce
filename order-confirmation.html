@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — GlobalKart</title>
+  <meta name="description" content="Your order has been placed successfully on GlobalKart. Track your authentic Indian products shipped worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .confirm-page {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--clr-primary-pale) 0%, var(--clr-surface) 60%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Floating celebration emojis */
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .confetti-emoji {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: floatUp 6s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .confetti-emoji:nth-child(1) { left: 5%;  animation-delay: 0s;    animation-duration: 5.5s; font-size: 2rem; }
+    .confetti-emoji:nth-child(2) { left: 20%; animation-delay: 0.8s;  animation-duration: 7s;   font-size: 3rem; }
+    .confetti-emoji:nth-child(3) { left: 75%; animation-delay: 0.4s;  animation-duration: 6.2s; font-size: 2.2rem; }
+    .confetti-emoji:nth-child(4) { left: 88%; animation-delay: 1.2s;  animation-duration: 5s;   font-size: 1.8rem; }
+    .confetti-emoji:nth-child(5) { left: 50%; animation-delay: 2s;    animation-duration: 6.8s; font-size: 2.5rem; }
+    .confetti-emoji:nth-child(6) { left: 38%; animation-delay: 1.6s;  animation-duration: 5.8s; font-size: 2rem; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Success card */
+    .confirm-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .confirm-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .confirm-hero {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-dark) 100%);
+      padding: 3rem 2.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .confirm-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: white;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .confirm-checkmark {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    .confirm-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-4xl);
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .confirm-subtitle {
+      color: rgba(255,255,255,0.8);
+      font-size: var(--fs-base);
+    }
+
+    .confirm-body {
+      padding: 2.5rem;
+    }
+
+    /* Order ID badge */
+    .order-id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--clr-primary-pale);
+      border: 1.5px solid var(--clr-primary);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 1.25rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      font-size: var(--fs-base);
+      margin-bottom: 2rem;
+    }
+
+    .order-id-badge span {
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+    }
+
+    /* Summary table */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      font-size: var(--fs-sm);
+    }
+
+    .summary-table th {
+      background: var(--clr-surface);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      font-size: var(--fs-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .summary-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--clr-border-light);
+      color: var(--clr-text-2);
+      vertical-align: middle;
+    }
+
+    .summary-table .td-label { color: var(--clr-text-muted); font-size: var(--fs-xs); }
+    .summary-table .td-value { font-weight: 600; color: var(--clr-text); }
+    .summary-table .td-price { font-weight: 700; color: var(--clr-primary); font-family: var(--font-display); font-size: var(--fs-lg); }
+
+    .summary-product-row { display: flex; align-items: center; gap: 0.75rem; }
+    .summary-product-img { width: 54px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; }
+
+    /* Status steps */
+    .status-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .status-steps::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: var(--clr-border);
+      z-index: 0;
+    }
+
+    .status-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-step-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--clr-border);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .status-step.done .status-step-dot {
+      background: var(--clr-primary);
+      border-color: var(--clr-primary);
+    }
+
+    .status-step-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    /* CTA buttons */
+    .confirm-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .confirm-cta .btn { flex: 1; min-width: 180px; text-align: center; }
+
+    /* Seller info box */
+    .seller-info-box {
+      background: var(--clr-surface);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--clr-border);
+    }
+
+    .seller-info-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* What's next section */
+    .whats-next {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .next-step-card {
+      text-align: center;
+      padding: 1rem 0.75rem;
+      background: var(--clr-surface);
+      border-radius: var(--radius-md);
+    }
+
+    .next-step-icon { font-size: 1.75rem; margin-bottom: 0.4rem; }
+    .next-step-title { font-size: var(--fs-xs); font-weight: 700; color: var(--clr-text); margin-bottom: 0.25rem; }
+    .next-step-desc { font-size: 0.65rem; color: var(--clr-text-muted); line-height: 1.4; }
+
+    @media (max-width: 600px) {
+      .confirm-hero { padding: 2rem 1.5rem 2rem; }
+      .confirm-body { padding: 1.5rem; }
+      .whats-next { grid-template-columns: 1fr; }
+      .confirm-cta { flex-direction: column; }
+      .status-steps { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating celebration emojis -->
+  <div class="confetti-wrap">
+    <div class="confetti-emoji">&#127881;</div>
+    <div class="confetti-emoji">&#127882;</div>
+    <div class="confetti-emoji">&#10024;</div>
+    <div class="confetti-emoji">&#127775;</div>
+    <div class="confetti-emoji">&#127881;</div>
+    <div class="confetti-emoji">&#10024;</div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark">G</div>
+          <span class="nav-logo-text">Global<span>Kart</span></span>
+        </a>
+        <div class="nav-search">
+          <span class="nav-search-icon">&#128269;</span>
+          <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+          <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="collections.html" class="nav-link">Collections</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="become-seller.html" class="nav-link">Become Seller</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <select id="nav-currency" class="currency-switcher" title="Currency">
+            <option value="INR">&#8377; INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">&#8364; EUR</option>
+            <option value="GBP">&#163; GBP</option>
+            <option value="AUD">A$ AUD</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="AED">&#1583;.&#1573; AED</option>
+            <option value="JPY">&#165; JPY</option>
+          </select>
+          <a href="#" class="nav-icon-btn" title="Wishlist">&#9825; <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+          <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-spacer"></div>
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">&#127968; Home</a>
+      <a href="about.html" class="mobile-nav-link">&#8505;&#65039; About</a>
+      <a href="collections.html" class="mobile-nav-link">&#10024; Collections</a>
+      <a href="categories.html" class="mobile-nav-link">&#128230; Categories</a>
+      <a href="products.html" class="mobile-nav-link">&#128717; Products</a>
+      <a href="become-seller.html" class="mobile-nav-link">&#127978; Become Seller</a>
+      <a href="track-order.html" class="mobile-nav-link">&#128205; Track Order</a>
+      <a href="contact.html" class="mobile-nav-link">&#128222; Contact</a>
+    </div>
+    <div style="display:flex;gap:1rem;padding:1rem 0">
+      <a href="login.html" class="btn btn-outline w-full">Log In</a>
+      <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+    </div>
+  </div>
+
+  <div class="confirm-page">
+    <div class="confirm-wrap">
+      <div class="confirm-card reveal visible">
+
+        <!-- Hero section -->
+        <div class="confirm-hero">
+          <span class="confirm-checkmark">&#9989;</span>
+          <h1 class="confirm-title">Payment Successful!</h1>
+          <p class="confirm-subtitle">Your order has been placed and the seller has been notified.</p>
+        </div>
+
+        <!-- Body -->
+        <div class="confirm-body">
+
+          <!-- Order ID badge -->
+          <div style="text-align:center;margin-bottom:2rem;">
+            <div class="order-id-badge" id="order-id-display">
+              &#128203; Order ID: <span id="order-id-text">—</span>
+            </div>
+            <p style="font-size:var(--fs-xs);color:var(--clr-text-muted);margin-top:.5rem;">Save this ID to track your order</p>
+          </div>
+
+          <!-- What happens next -->
+          <div class="section-label" style="text-align:center;margin-bottom:1rem;">What happens next?</div>
+          <div class="whats-next">
+            <div class="next-step-card">
+              <div class="next-step-icon">&#128203;</div>
+              <div class="next-step-title">Seller Notified</div>
+              <div class="next-step-desc">Seller accepts &amp; confirms within 24 hours</div>
+            </div>
+            <div class="next-step-card">
+              <div class="next-step-icon">&#128230;</div>
+              <div class="next-step-title">Packed &amp; Shipped</div>
+              <div class="next-step-desc">Your order is quality-checked and dispatched</div>
+            </div>
+            <div class="next-step-card">
+              <div class="next-step-icon">&#127968;</div>
+              <div class="next-step-title">Delivered to You</div>
+              <div class="next-step-desc">Delivered to your shipping address worldwide</div>
+            </div>
+          </div>
+
+          <!-- Order summary table -->
+          <div class="section-label" style="margin-bottom:.75rem;">Order Summary</div>
+          <table class="summary-table" id="summary-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Seller</th>
+                <th>Qty</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+
+          <!-- Seller info box -->
+          <div class="seller-info-box" id="seller-info-box" style="display:none;">
+            <img src="" alt="Seller" class="seller-info-avatar" id="seller-avatar" />
+            <div>
+              <div style="font-weight:700;font-size:var(--fs-sm);" id="seller-name-confirm">—</div>
+              <div style="font-size:var(--fs-xs);color:var(--clr-text-muted);" id="seller-location-confirm">—</div>
+              <div style="font-size:var(--fs-xs);color:var(--clr-primary);margin-top:.2rem;">&#10003; Verified Seller &nbsp;|&nbsp; Responds within 2–4 hours</div>
+            </div>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="confirm-cta">
+            <a href="#" class="btn btn-primary btn-lg" id="track-btn">
+              &#128205; Track Your Order
+            </a>
+            <a href="products.html" class="btn btn-outline btn-lg">
+              &#128717; Continue Shopping
+            </a>
+          </div>
+
+          <p style="text-align:center;font-size:var(--fs-xs);color:var(--clr-text-muted);margin-top:1.5rem;">
+            Questions? <a href="contact.html" style="color:var(--clr-primary);font-weight:600;">Contact Support</a> or email us at support@globalkart.com
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Global<span>Kart</span></div>
+          <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" title="Facebook">f</a>
+            <a href="#" class="footer-social-link" title="Instagram">&#128247;</a>
+            <a href="#" class="footer-social-link" title="LinkedIn">in</a>
+            <a href="#" class="footer-social-link" title="Twitter">&#120143;</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Marketplace</div>
+          <div class="footer-links">
+            <a href="products.html" class="footer-link">Browse Products</a>
+            <a href="categories.html" class="footer-link">All Categories</a>
+            <a href="collections.html" class="footer-link">Collections</a>
+            <a href="become-seller.html" class="footer-link">Become a Seller</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-links">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="track-order.html" class="footer-link">Track Order</a>
+            <a href="contact.html" class="footer-link">Contact Us</a>
+            <a href="about.html" class="footer-link">About Us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Newsletter</div>
+          <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+          <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+            <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+            <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&#169; 2026 GlobalKart. All rights reserved. Made with &#10084;&#65039; in India.</span>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-overlay"><button class="lightbox-close">&#10005;</button><img class="lightbox-img" src="" alt="" /></div>
+  <div class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(window.location.search);
+      var orderId   = params.get('orderId') || '';
+      var productId = params.get('productId') || '';
+
+      // Try to get from cart if not in URL
+      var cart = (typeof gkGetCart === 'function') ? gkGetCart() : null;
+      if (!orderId && cart) orderId = cart.orderId || '';
+      if (!productId && cart) productId = cart.productId || '';
+
+      // Display Order ID
+      var orderIdText = document.getElementById('order-id-text');
+      if (orderIdText) orderIdText.textContent = orderId || gkGenerateOrderId();
+
+      // Track button link
+      var trackBtn = document.getElementById('track-btn');
+      if (trackBtn && orderId) {
+        trackBtn.href = 'track-order.html?orderId=' + orderId;
+      } else if (trackBtn) {
+        trackBtn.href = 'track-order.html';
+      }
+
+      // Fill order summary table
+      var tbody = document.getElementById('summary-tbody');
+      var cur   = (typeof gkGetCurrency === 'function') ? gkGetCurrency() : 'INR';
+      var product = productId ? gkGetProduct(productId) : null;
+      var seller  = product   ? gkGetSeller(product.sellerId) : null;
+      var qty     = cart ? (cart.qty || 1) : 1;
+
+      if (tbody) {
+        if (product) {
+          var subtotal  = product.price_inr * qty;
+          var shipping  = Math.round(product.price_inr * 0.08);
+          var tax       = Math.round(subtotal * 0.05);
+          var total     = subtotal + shipping + tax;
+
+          tbody.innerHTML =
+            '<tr>' +
+              '<td><div class="summary-product-row">' +
+                '<img src="' + product.images[0] + '" alt="' + product.name + '" class="summary-product-img" />' +
+                '<div>' +
+                  '<div class="td-value" style="font-size:var(--fs-sm);">' + product.name + '</div>' +
+                  '<div class="td-label">' + product.categoryName + ' &middot; ' + product.origin + '</div>' +
+                '</div>' +
+              '</div></td>' +
+              '<td class="td-value">' + (seller ? seller.name : '—') + '</td>' +
+              '<td class="td-value">' + qty + ' unit' + (qty > 1 ? 's' : '') + '</td>' +
+              '<td class="td-price">' + (typeof gkFormatPrice === 'function' ? gkFormatPrice(subtotal, cur) : '—') + '</td>' +
+            '</tr>' +
+            '<tr style="background:var(--clr-surface);">' +
+              '<td colspan="3" class="td-label" style="text-align:right;padding-right:1rem;">Shipping + Taxes (est.)</td>' +
+              '<td class="td-value">' + (typeof gkFormatPrice === 'function' ? gkFormatPrice(shipping + tax, cur) : '') + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td colspan="3" style="text-align:right;padding-right:1rem;font-weight:700;color:var(--clr-text);">Total</td>' +
+              '<td class="td-price">' + (typeof gkFormatPrice === 'function' ? gkFormatPrice(total, cur) : '') + '</td>' +
+            '</tr>';
+        } else {
+          tbody.innerHTML =
+            '<tr>' +
+              '<td colspan="4" style="text-align:center;color:var(--clr-text-muted);padding:1.5rem;">' +
+                'Order details will be emailed to you shortly.' +
+              '</td>' +
+            '</tr>';
+        }
+      }
+
+      // Show seller info
+      if (seller) {
+        var sellerBox = document.getElementById('seller-info-box');
+        var sellerAvatar = document.getElementById('seller-avatar');
+        var sellerName = document.getElementById('seller-name-confirm');
+        var sellerLoc  = document.getElementById('seller-location-confirm');
+        if (sellerBox) sellerBox.style.display = 'flex';
+        if (sellerAvatar) sellerAvatar.src = seller.avatar;
+        if (sellerName) sellerName.textContent = seller.name + ' — ' + seller.company;
+        if (sellerLoc)  sellerLoc.textContent  = seller.location;
+      }
+
+      // Clear cart after confirmation
+      if (typeof gkClearCart === 'function') gkClearCart();
+
+      // Show success toast
+      setTimeout(function() {
+        if (typeof gkToast === 'function') {
+          gkToast('Order Placed!', 'Your purchase was successful. Check your email for details.', 'success', 6000);
+        }
+      }, 800);
+    });
+  </script>
+</body>
+</html>

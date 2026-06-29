@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — GlobalKart</title>
+  <meta name="description" content="View product details, specifications, seller certifications, and negotiate pricing directly on GlobalKart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .gallery-main {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--clr-border);
+      background: white;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s;
+    }
+    .gallery-main:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-thumbs {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .gallery-thumb {
+      flex: 1;
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-thumb.active {
+      border-color: var(--clr-primary);
+    }
+    .gallery-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+    
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--clr-border);
+      margin: 2rem 0;
+    }
+    .meta-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .meta-icon {
+      font-size: 1.5rem;
+      color: var(--clr-primary);
+    }
+    .meta-lbl {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clr-text-muted);
+      display: block;
+    }
+    .meta-val {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--clr-text);
+    }
+
+    @media (max-width: 900px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div style="background:white;border-bottom:1px solid var(--clr-border-light);">
+  <div class="container" style="padding-block:0.75rem;">
+    <div class="breadcrumb" id="detail-breadcrumb">
+      <a href="index.html" class="breadcrumb-item">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="products.html" class="breadcrumb-item">Products</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-item active" id="breadcrumb-product-name">Product Detail</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MAIN SECTION -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="detail-grid">
+      <!-- LEFT: GALLERY -->
+      <div>
+        <div class="gallery-main" id="gallery-main" onclick="openLightbox(document.getElementById('main-img').src)">
+          <img id="main-img" src="assets/images/hero_banner.png" alt="Product Image" />
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <!-- Thumbnail buttons dynamically generated -->
+        </div>
+      </div>
+
+      <!-- RIGHT: DETAILS PANEL -->
+      <div>
+        <span class="badge-accent" id="prod-badge" style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;padding:.25rem .75rem;border-radius:var(--radius-sm);background:var(--clr-primary-pale);color:var(--clr-primary)">Handmade Heritage</span>
+        <h1 id="prod-title" style="font-family:var(--font-display);font-size:clamp(1.8rem, 4vw, 2.5rem);font-weight:800;color:var(--clr-dark);margin:.5rem 0 1rem;line-height:1.2">Product Name</h1>
+        
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+          <div style="color:var(--clr-accent)">★ <span id="prod-rating">4.8</span> <span style="color:var(--clr-text-muted);font-size:var(--fs-sm)">(<span id="prod-reviews">124</span> Reviews)</span></div>
+          <div style="width:1px;height:14px;background:var(--clr-border)"></div>
+          <a href="#" id="seller-link" style="font-size:var(--fs-sm);font-weight:600;color:var(--clr-primary)">View Verified Exporter</a>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:1.5rem;background:var(--clr-surface);padding:1rem 1.5rem;border-radius:var(--radius-lg);margin-bottom:1.5rem">
+          <div>
+            <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);text-transform:uppercase;letter-spacing:0.04em">Price Quote Range</span>
+            <div id="price-main" class="price-range-display" style="font-family:var(--font-display);font-size:var(--fs-3xl);font-weight:800;color:var(--clr-dark)">₹0</div>
+          </div>
+          <div style="width:1px;height:40px;background:var(--clr-border)"></div>
+          <div>
+            <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);text-transform:uppercase;letter-spacing:0.04em">MOQ</span>
+            <div style="font-weight:700;font-size:var(--fs-lg)" id="prod-moq">5 Pieces</div>
+          </div>
+        </div>
+
+        <p id="prod-short-desc" style="color:var(--clr-text-2);line-height:1.75;margin-bottom:1.5rem">Short description of the handicraft goes here. Explaining the craft origin and style detail.</p>
+
+        <!-- META GRID -->
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-icon">🌾</span>
+            <div>
+              <span class="meta-lbl">Material</span>
+              <span class="meta-val" id="meta-material">Organic Silk</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">📍</span>
+            <div>
+              <span class="meta-lbl">Origin</span>
+              <span class="meta-val" id="meta-origin">Varanasi, UP</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">📐</span>
+            <div>
+              <span class="meta-lbl">Dimensions</span>
+              <span class="meta-val" id="meta-dimensions">5.5m x 1.1m</span>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">⚖️</span>
+            <div>
+              <span class="meta-lbl">Weight</span>
+              <span class="meta-val" id="meta-weight">450g</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;font-size:var(--fs-sm);color:var(--clr-text-muted)">
+          <span>🚚</span>
+          <span>Estimated International Sourcing Dispatch: <strong style="color:var(--clr-dark)" id="dispatch-days">12-15 Days</strong></span>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem">
+          <a href="#" id="buy-btn" class="btn btn-primary btn-lg" style="flex:1;min-width:180px;text-align:center">Buy Now</a>
+          <a href="#" id="negotiate-btn" class="btn btn-outline-primary btn-lg" style="flex:1;min-width:180px;text-align:center">Negotiate Quote</a>
+          <button id="wishlist-detail-btn" class="btn btn-outline-primary" style="padding:1rem 1.25rem" title="Add to Wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL WIDTH TABS SECTION -->
+<section class="section" style="background:var(--clr-surface);border-top:1px solid var(--clr-border)">
+  <div class="container">
+    <!-- Tab Controls -->
+    <div style="display:flex;gap:2rem;border-bottom:1px solid var(--clr-border);margin-bottom:2rem;overflow-x:auto;scrollbar-width:none">
+      <button class="tab-btn active" data-tab="tab-desc" style="padding-bottom:1rem;font-weight:700;background:none;border:none;cursor:pointer;border-bottom:3px solid var(--clr-primary);color:var(--clr-primary);font-size:var(--fs-md);white-space:nowrap">Description</button>
+      <button class="tab-btn" data-tab="tab-specs" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted);font-size:var(--fs-md);white-space:nowrap">Specifications</button>
+      <button class="tab-btn" data-tab="tab-reviews" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted);font-size:var(--fs-md);white-space:nowrap">Reviews (<span id="tab-reviews-count">0</span>)</button>
+      <button class="tab-btn" data-tab="tab-shipping" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted);font-size:var(--fs-md);white-space:nowrap">Shipping &amp; Delivery</button>
+      <button class="tab-btn" data-tab="tab-seller" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted);font-size:var(--fs-md);white-space:nowrap">Seller Details</button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="tab-panels">
+      <!-- Panel 1: Description -->
+      <div class="tab-panel active" id="tab-desc">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Heritage &amp; Master Craftsmanship</h3>
+          <p id="prod-description" style="line-height:1.85;color:var(--clr-text-2)">Detailed description goes here...</p>
+        </div>
+      </div>
+
+      <!-- Panel 2: Specs -->
+      <div class="tab-panel" id="tab-specs" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Technical Specifications</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:var(--fs-sm)" id="specs-table">
+            <!-- Populated via script -->
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 3: Reviews -->
+      <div class="tab-panel" id="tab-reviews" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Verified Sourcing Feedbacks</h3>
+          <div class="grid-3" id="tab-reviews-list">
+            <!-- Populated via script -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Shipping -->
+      <div class="tab-panel" id="tab-shipping" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">International Export Sourcing Logistics</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:var(--fs-sm)">
+            <thead>
+              <tr style="border-bottom:2px solid var(--clr-border)">
+                <th style="padding:1rem;text-align:left">Method</th>
+                <th style="padding:1rem;text-align:left">Est. Transit</th>
+                <th style="padding:1rem;text-align:left">Target Rates</th>
+                <th style="padding:1rem;text-align:left">Best For</th>
+              </tr>
+            </thead>
+            <tbody id="shipping-table-body">
+              <!-- Populated via script -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 5: Seller Details -->
+      <div class="tab-panel" id="tab-seller" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)" id="tab-seller-card-wrap">
+          <!-- Populated via script -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOU MAY ALSO LIKE -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <h2 style="font-family:var(--font-display);font-size:var(--fs-3xl);margin-bottom:2rem">You May Also Like</h2>
+    <div class="grid-4" id="related-grid">
+      <!-- Populated via script -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('id') || 'P001';
+  const p = GK_PRODUCTS.find(x => x.id === productId) || GK_PRODUCTS[0];
+  const s = GK_SELLERS.find(x => x.id === p.sellerId);
+
+  // Set page titles and metadata
+  document.title = `${p.name} — GlobalKart`;
+  document.getElementById('breadcrumb-product-name').textContent = p.name;
+  document.getElementById('prod-badge').textContent = p.badge;
+  document.getElementById('prod-title').textContent = p.name;
+  document.getElementById('prod-rating').textContent = p.rating;
+  document.getElementById('prod-reviews').textContent = p.reviewCount;
+  document.getElementById('prod-moq').textContent = `${p.moq} Units`;
+  document.getElementById('prod-short-desc').textContent = p.shortDescription || p.description.substring(0, 150) + '...';
+  
+  // Set meta grid details
+  document.getElementById('meta-material').textContent = p.material;
+  document.getElementById('meta-origin').textContent = p.origin;
+  document.getElementById('meta-dimensions').textContent = p.specifications.Dimensions || 'N/A';
+  document.getElementById('meta-weight').textContent = p.specifications.Weight || 'N/A';
+  document.getElementById('dispatch-days').textContent = p.specifications['Dispatch Lead Time'] || '10-15 Days';
+  
+  // Setup Main gallery and thumbs
+  const mainImg = document.getElementById('main-img');
+  mainImg.src = p.images[0];
+  mainImg.alt = p.name;
+
+  const thumbsWrap = document.getElementById('gallery-thumbs');
+  // Generate 4 mock variants plus the main image for thumbnails
+  const productImages = [p.images[0], p.images[0], p.images[0], p.images[0], p.images[0]];
+  thumbsWrap.innerHTML = productImages.map((img, idx) => `
+    <button class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="swapGalleryImage(this, '${img}')">
+      <img src="${img}" alt="Thumbnail ${idx + 1}" />
+    </button>
+  `).join('');
+
+  // Setup Price Quotes
+  const priceDisplay = document.getElementById('price-main');
+  priceDisplay.dataset.inr = p.price_inr;
+  
+  // Setup links
+  document.getElementById('seller-link').href = `seller-profile.html?id=${p.sellerId}`;
+  document.getElementById('seller-link').textContent = `View Exporter Profile (${s ? s.company : 'Verified Exporter'})`;
+  document.getElementById('buy-btn').href = `buy-now.html?id=${p.id}`;
+  document.getElementById('negotiate-btn').href = `negotiate.html?id=${p.id}`;
+
+  // Tab Details Population
+  document.getElementById('prod-description').textContent = p.description;
+  
+  // Specs table
+  const specsTable = document.getElementById('specs-table');
+  specsTable.innerHTML = Object.entries(p.specifications).map(([key, value]) => `
+    <tr style="border-bottom:1px solid var(--clr-border-light)">
+      <td style="padding:1rem;font-weight:600;color:var(--clr-text-muted);width:30%">${key}</td>
+      <td style="padding:1rem;color:var(--clr-text)">${value}</td>
+    </tr>
+  `).join('');
+
+  // Reviews Tab list
+  const reviewsCount = document.getElementById('tab-reviews-count');
+  const reviewsList = document.getElementById('tab-reviews-list');
+  const filteredReviews = GK_REVIEWS.filter(r => r.productId === p.id);
+  reviewsCount.textContent = filteredReviews.length;
+  
+  if (filteredReviews.length === 0) {
+    reviewsList.innerHTML = `<p style="grid-column:1/-1;color:var(--clr-text-muted)">No reviews yet for this product.</p>`;
+  } else {
+    reviewsList.innerHTML = filteredReviews.map(r => `
+      <div class="review-card" style="background:white;border:1px solid var(--clr-border);border-radius:var(--radius-lg);padding:1.5rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+          <strong style="font-size:var(--fs-sm)">${r.buyerName}</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">📍 ${r.country}</span>
+        </div>
+        <div style="color:var(--clr-accent);margin-bottom:.5rem">${'★'.repeat(r.rating)}</div>
+        <p style="font-size:var(--fs-sm);color:var(--clr-text);line-height:1.6">"${r.comment}"</p>
+      </div>
+    `).join('');
+  }
+
+  // Shipping Tab table
+  const shippingTableBody = document.getElementById('shipping-table-body');
+  shippingTableBody.innerHTML = GK_SHIPPING.map(m => `
+    <tr style="border-bottom:1px solid var(--clr-border-light)">
+      <td style="padding:1rem;font-weight:600">${m.name}</td>
+      <td style="padding:1rem">${m.days} Days</td>
+      <td style="padding:1rem">${m.cost_factor === 0 ? 'Included' : `+ ${m.cost_factor}% Surcharge`}</td>
+      <td style="padding:1rem;color:var(--clr-text-muted)">${m.notes}</td>
+    </tr>
+  `).join('');
+
+  // Seller Details Tab
+  const sellerCardWrap = document.getElementById('tab-seller-card-wrap');
+  if (s) {
+    sellerCardWrap.innerHTML = `
+      <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+        <img src="${s.avatar}" alt="${s.name}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:1px solid var(--clr-border)" />
+        <div style="flex:1;min-width:200px">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <h4 style="font-family:var(--font-display);font-size:var(--fs-xl);margin:0">${s.name}</h4>
+            ${s.verified ? '<span class="badge-accent" style="padding:.2rem .5rem;font-size:var(--fs-xs)">Verified Exporter</span>' : ''}
+          </div>
+          <span style="color:var(--clr-text-muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:0.04em">${s.company}</span>
+          <p style="font-size:var(--fs-sm);color:var(--clr-text-2);margin:.5rem 0">${s.bio}</p>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:2rem">
+        <div style="text-align:center;padding:1rem;background:var(--clr-surface);border-radius:var(--radius-md)">
+          <strong style="font-size:var(--fs-xl);color:var(--clr-primary);display:block">${s.productsListed}</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Products Listed</span>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--clr-surface);border-radius:var(--radius-md)">
+          <strong style="font-size:var(--fs-xl);color:var(--clr-primary);display:block">${s.exportCountries.length}</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Countries Sourced</span>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--clr-surface);border-radius:var(--radius-md)">
+          <strong style="font-size:var(--fs-xl);color:var(--clr-primary);display:block">${s.responseRate}%</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Response Rate</span>
+        </div>
+        <div style="text-align:center;padding:1rem;background:var(--clr-surface);border-radius:var(--radius-md)">
+          <strong style="font-size:var(--fs-xl);color:var(--clr-primary);display:block">${s.responseTime}</strong>
+          <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Avg Response Time</span>
+        </div>
+      </div>
+      <div style="margin-top:2rem;text-align:right">
+        <a href="seller-profile.html?id=${s.id}" class="btn btn-outline-primary btn-sm">View Full Sourcing Profile</a>
+      </div>
+    `;
+  }
+
+  // Related Grid Population (4 items from same category, or first 4 if none)
+  const relatedGrid = document.getElementById('related-grid');
+  let relatedProds = GK_PRODUCTS.filter(x => x.category === p.category && x.id !== p.id);
+  if (relatedProds.length === 0) {
+    relatedProds = GK_PRODUCTS.filter(x => x.id !== p.id);
+  }
+  relatedGrid.innerHTML = relatedProds.slice(0, 4).map(gkProductCardHTML).join('');
+
+  // Wishlist handler
+  const wlBtn = document.getElementById('wishlist-detail-btn');
+  function updateWlBtnState() {
+    const list = gkGetWishlist();
+    if (list.includes(p.id)) {
+      wlBtn.textContent = '♥ Added';
+      wlBtn.classList.add('active');
+    } else {
+      wlBtn.textContent = '♡ Wishlist';
+      wlBtn.classList.remove('active');
+    }
+  }
+  wlBtn.addEventListener('click', function() {
+    gkToggleWishlist(p.id);
+    updateWlBtnState();
+  });
+  updateWlBtnState();
+
+  // Tab Switcher handler
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.borderBottomColor = 'transparent';
+        b.style.color = 'var(--clr-text-muted)';
+        b.style.fontWeight = '600';
+      });
+      btn.classList.add('active');
+      btn.style.borderBottomColor = 'var(--clr-primary)';
+      btn.style.color = 'var(--clr-primary)';
+      btn.style.fontWeight = '700';
+      
+      const tabId = btn.dataset.tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    });
+  });
+
+  // Global currency listener refresh
+  gkRefreshPrices();
+  document.addEventListener('gk:currency-changed', gkRefreshPrices);
+  if (typeof gkInitReveal === 'function') gkInitReveal();
+});
+
+function swapGalleryImage(btn, imgUrl) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('main-img').src = imgUrl;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Now — GlobalKart</title>
+  <meta name="description" content="Purchase authentic Indian handicrafts and products securely on GlobalKart — India's premier B2B+B2C global marketplace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .buy-page-wrap {
+      min-height: calc(100vh - var(--nav-h) - 80px);
+      background: var(--clr-surface);
+      padding-bottom: 5rem;
+    }
+    .progress-bar-wrap {
+      background: white;
+      border-bottom: 1px solid var(--clr-border);
+      padding: 1.5rem 0;
+      position: sticky;
+      top: var(--nav-h);
+      z-index: var(--z-sticky);
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+      flex: 1;
+    }
+    .progress-step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--clr-border);
+      background: white;
+      color: var(--clr-text-muted);
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s var(--ease);
+      position: relative;
+      z-index: 2;
+    }
+    .progress-step-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+    .progress-step-line {
+      position: absolute;
+      top: 20px;
+      left: calc(50% + 20px);
+      right: calc(-50% + 20px);
+      height: 2px;
+      background: var(--clr-border);
+      transition: background 0.35s var(--ease);
+      z-index: 1;
+    }
+    .progress-step:last-child .progress-step-line { display: none; }
+    .progress-step.active .progress-step-circle {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary);
+      color: white;
+      box-shadow: var(--shadow-green);
+    }
+    .progress-step.active .progress-step-label { color: var(--clr-primary); }
+    .progress-step.done .progress-step-circle {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary-pale);
+      color: var(--clr-primary);
+      font-size: 0;
+    }
+    .progress-step.done .progress-step-circle::after { content: '✓'; font-size: 1rem; }
+    .progress-step.done .progress-step-label { color: var(--clr-primary); }
+    .progress-step.done .progress-step-line { background: var(--clr-primary); }
+    /* Step content classes (used by buy-flow.js) */
+    .buy-step { max-width: 640px; margin: 0 auto; }
+    .step-title { font-family: var(--font-display); font-size: var(--fs-4xl); margin-bottom: 1.5rem; color: var(--clr-dark); }
+    .product-summary-card { display:flex; gap:1.5rem; background:var(--clr-surface); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.5rem; border:1px solid var(--clr-border); }
+    .product-summary-img { width:120px; height:120px; object-fit:cover; border-radius:var(--radius-md); flex-shrink:0; }
+    .product-summary-info { flex:1; }
+    .qty-control { display:flex; align-items:center; gap:.5rem; }
+    .qty-btn { width:40px; height:40px; border-radius:50%; border:2px solid var(--clr-primary); background:none; color:var(--clr-primary); font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .3s; line-height:1; }
+    .qty-btn:hover { background:var(--clr-primary); color:white; }
+    .qty-input { width:80px; text-align:center; font-size:var(--fs-xl); font-weight:700; border:2px solid var(--clr-border); border-radius:var(--radius-md); padding:.4rem; }
+    .step-total { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; background:var(--clr-primary-pale); border-radius:var(--radius-md); border:1px solid var(--clr-primary); }
+    .step-actions { display:flex; justify-content:space-between; align-items:center; margin-top:2rem; gap:1rem; }
+    .currency-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .order-review-card { border:1px solid var(--clr-border); border-radius:var(--radius-lg); overflow:hidden; background:white; }
+    .order-review-row { display:flex; align-items:center; gap:1.5rem; padding:1.5rem; }
+    .order-review-img { width:80px; height:80px; object-fit:cover; border-radius:var(--radius-md); flex-shrink:0; }
+    .order-line-items { border-top:1px solid var(--clr-border); padding:1rem 1.5rem; }
+    .order-line { display:flex; justify-content:space-between; padding:.5rem 0; font-size:var(--fs-sm); color:var(--clr-text-muted); }
+    .order-total { font-weight:700; color:var(--clr-text); font-size:var(--fs-lg); border-top:1px solid var(--clr-border); padding-top:.75rem; margin-top:.5rem; }
+    .order-meta-row { padding:1rem 1.5rem; background:var(--clr-surface); font-size:var(--fs-sm); display:flex; flex-direction:column; gap:.5rem; }
+    .price-main { font-family:var(--font-display); font-size:var(--fs-xl); font-weight:700; color:var(--clr-primary); }
+    .form-hint { font-size:var(--fs-xs); color:var(--clr-text-muted); margin-top:.4rem; }
+    /* Trust bar */
+    .trust-bar { display:flex; gap:1.5rem; justify-content:center; align-items:center; padding:1rem 1.5rem; background:white; border-radius:var(--radius-lg); border:1px solid var(--clr-border); margin-bottom:2rem; flex-wrap:wrap; }
+    .trust-badge { display:flex; align-items:center; gap:.4rem; font-size:var(--fs-xs); color:var(--clr-text-muted); font-weight:500; }
+    /* Fallback */
+    .fallback-product-card { background:white; border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--clr-border); transition:all .3s var(--ease); display:flex; flex-direction:column; }
+    .fallback-product-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .fallback-product-img { width:100%; height:220px; object-fit:cover; }
+    .fallback-product-body { padding:1.25rem; flex:1; display:flex; flex-direction:column; }
+    .fallback-product-cat { font-size:var(--fs-xs); font-weight:600; color:var(--clr-accent); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem; }
+    .fallback-product-name { font-family:var(--font-display); font-size:var(--fs-lg); font-weight:700; color:var(--clr-text); margin-bottom:.5rem; line-height:1.3; }
+    .fallback-product-price { font-size:var(--fs-xl); font-weight:700; color:var(--clr-primary); margin:.75rem 0; }
+    .fallback-product-meta { font-size:var(--fs-xs); color:var(--clr-text-muted); margin-bottom:1rem; flex:1; }
+    #payment-tabs { margin-bottom:1.5rem; }
+    @media (max-width:640px) {
+      .progress-step-label { display:none; }
+      .progress-step-circle { width:34px; height:34px; font-size:.75rem; }
+      .product-summary-card { flex-direction:column; }
+      .product-summary-img { width:100%; height:180px; }
+      .currency-grid { grid-template-columns:repeat(2,1fr); }
+      .step-title { font-size:var(--fs-3xl); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-mark">G</div>
+          <span class="nav-logo-text">Global<span>Kart</span></span>
+        </a>
+        <div class="nav-search">
+          <span class="nav-search-icon">🔍</span>
+          <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+          <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="collections.html" class="nav-link">Collections</a>
+          <a href="categories.html" class="nav-link">Categories</a>
+          <a href="become-seller.html" class="nav-link">Become Seller</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <select id="nav-currency" class="currency-switcher" title="Currency">
+            <option value="INR">&#8377; INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">&#8364; EUR</option>
+            <option value="GBP">&#163; GBP</option>
+            <option value="AUD">A$ AUD</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="AED">&#1583;.&#1573; AED</option>
+            <option value="JPY">&#165; JPY</option>
+          </select>
+          <a href="#" class="nav-icon-btn" title="Wishlist">&#9825; <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+          <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-spacer"></div>
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">&#127968; Home</a>
+      <a href="about.html" class="mobile-nav-link">&#8505;&#65039; About</a>
+      <a href="collections.html" class="mobile-nav-link">&#10024; Collections</a>
+      <a href="categories.html" class="mobile-nav-link">&#128230; Categories</a>
+      <a href="products.html" class="mobile-nav-link">&#128717; Products</a>
+      <a href="become-seller.html" class="mobile-nav-link">&#127978; Become Seller</a>
+      <a href="track-order.html" class="mobile-nav-link">&#128205; Track Order</a>
+      <a href="contact.html" class="mobile-nav-link">&#128222; Contact</a>
+    </div>
+    <div style="display:flex;gap:1rem;padding:1rem 0">
+      <a href="login.html" class="btn btn-outline w-full">Log In</a>
+      <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR (hidden when no product) -->
+  <div class="progress-bar-wrap" id="progress-bar-wrap">
+    <div class="progress-steps">
+      <div class="progress-step" data-step="1">
+        <div class="progress-step-circle">1</div>
+        <div class="progress-step-label">Quantity</div>
+        <div class="progress-step-line"></div>
+      </div>
+      <div class="progress-step" data-step="2">
+        <div class="progress-step-circle">2</div>
+        <div class="progress-step-label">Shipping</div>
+        <div class="progress-step-line"></div>
+      </div>
+      <div class="progress-step" data-step="3">
+        <div class="progress-step-circle">3</div>
+        <div class="progress-step-label">Currency</div>
+        <div class="progress-step-line"></div>
+      </div>
+      <div class="progress-step" data-step="4">
+        <div class="progress-step-circle">4</div>
+        <div class="progress-step-label">Review</div>
+        <div class="progress-step-line"></div>
+      </div>
+      <div class="progress-step" data-step="5">
+        <div class="progress-step-circle">5</div>
+        <div class="progress-step-label">Payment</div>
+        <div class="progress-step-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="buy-page-wrap">
+    <div class="container" style="padding-top:2.5rem;">
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <div class="trust-badge">&#128274; 256-bit SSL Secure</div>
+        <div class="trust-badge">&#10003; GI-Certified Products</div>
+        <div class="trust-badge">&#128674; Global Shipping</div>
+        <div class="trust-badge">&#128260; 30-Day Returns</div>
+        <div class="trust-badge">&#128172; 24/7 Seller Support</div>
+      </div>
+
+      <!-- BUY FLOW — buy-flow.js renders step content here -->
+      <div id="buy-flow">
+        <div id="step-content"></div>
+
+        <!-- FALLBACK: shown when no product in URL -->
+        <div id="buy-fallback" style="display:none;">
+          <div style="text-align:center;padding:3rem 0 2rem;">
+            <div style="font-size:4rem;margin-bottom:1rem;">&#128717;</div>
+            <div class="section-label">Choose a Product</div>
+            <h2 style="font-family:var(--font-display);font-size:var(--fs-4xl);margin-bottom:.75rem;color:var(--clr-dark);">Start Your Purchase</h2>
+            <p style="color:var(--clr-text-muted);max-width:520px;margin:0 auto 2.5rem;">No product selected yet. Pick one of our bestsellers below or <a href="products.html" style="color:var(--clr-primary);font-weight:600;text-decoration:underline">browse all products</a>.</p>
+          </div>
+          <div class="grid grid-3" id="fallback-cards" style="gap:1.5rem;margin-bottom:3rem;"></div>
+          <div class="section-footer">
+            <a href="products.html" class="btn btn-outline btn-lg">Browse All Products</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Global<span>Kart</span></div>
+          <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" title="Facebook">f</a>
+            <a href="#" class="footer-social-link" title="Instagram">&#128247;</a>
+            <a href="#" class="footer-social-link" title="LinkedIn">in</a>
+            <a href="#" class="footer-social-link" title="Twitter">&#120143;</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Marketplace</div>
+          <div class="footer-links">
+            <a href="products.html" class="footer-link">Browse Products</a>
+            <a href="categories.html" class="footer-link">All Categories</a>
+            <a href="collections.html" class="footer-link">Collections</a>
+            <a href="become-seller.html" class="footer-link">Become a Seller</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-links">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="track-order.html" class="footer-link">Track Order</a>
+            <a href="contact.html" class="footer-link">Contact Us</a>
+            <a href="about.html" class="footer-link">About Us</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Newsletter</div>
+          <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+          <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+            <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+            <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&#169; 2026 GlobalKart. All rights reserved. Made with &#10084;&#65039; in India.</span>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-overlay"><button class="lightbox-close">&#10005;</button><img class="lightbox-img" src="" alt="" /></div>
+  <div class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/buy-flow.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      const hasId  = params.get('id');
+      const cart   = (typeof gkGetCart === 'function') ? gkGetCart() : null;
+
+      if (!hasId && !cart) {
+        // Hide progress bar
+        const progressWrap = document.getElementById('progress-bar-wrap');
+        if (progressWrap) progressWrap.style.display = 'none';
+        // Show fallback
+        const fallback = document.getElementById('buy-fallback');
+        if (fallback) fallback.style.display = 'block';
+        // Render featured products
+        const featured = (GK_PRODUCTS || []).filter(function(p){ return p.featured; }).slice(0, 3);
+        const container = document.getElementById('fallback-cards');
+        if (container && featured.length) {
+          container.innerHTML = featured.map(function(p) {
+            var seller = gkGetSeller(p.sellerId);
+            var cur = gkGetCurrency();
+            return '<div class="fallback-product-card hover-lift">' +
+              '<img src="' + p.images[0] + '" alt="' + p.name + '" class="fallback-product-img" />' +
+              '<div class="fallback-product-body">' +
+                '<div class="fallback-product-cat">' + p.categoryName + '</div>' +
+                '<div class="fallback-product-name">' + p.name + '</div>' +
+                '<div class="fallback-product-meta">by ' + (seller ? seller.name : 'GlobalKart Seller') + ' &middot; ' + p.origin + '<br/>MOQ: ' + p.moq + ' unit' + (p.moq > 1 ? 's' : '') + ' &middot; ' + p.qty + ' available</div>' +
+                '<div class="fallback-product-price">' + gkFormatPrice(p.price_inr, cur) + '</div>' +
+                '<a href="buy-now.html?id=' + p.id + '" class="btn btn-primary w-full">&#128717; Start Purchase</a>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negotiate Quote — GlobalKart</title>
+  <meta name="description" content="Negotiate pricing and shipping terms directly with verified Indian manufacturers and wholesalers on GlobalKart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-dark) 100%);
+      padding: 4rem 0 3rem;
+      text-align: center;
+      color: white;
+    }
+    .page-hero h1 { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: 800; }
+    
+    .negotiate-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    .neg-tabs-nav {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 1px solid var(--clr-border);
+      margin-bottom: 2rem;
+    }
+    .neg-tab {
+      padding: 1rem 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      font-size: var(--fs-md);
+    }
+    .neg-tab.active {
+      color: var(--clr-primary);
+      border-bottom-color: var(--clr-primary);
+      font-weight: 700;
+    }
+    
+    .neg-product-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    
+    @media (max-width: 900px) {
+      .negotiate-layout { grid-template-columns: 1fr; }
+      .neg-product-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Quote Negotiation Room</h1>
+    <p>Empowering global buyers to discuss custom pricing, delivery terms, and bulk logistics directly with exporters.</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section" style="background:var(--clr-surface); min-height:75vh">
+  <div class="container">
+    <div class="negotiate-layout">
+      <!-- LEFT: FORMS -->
+      <div>
+        <div class="neg-tabs-nav">
+          <button class="neg-tab active" data-panel="neg-price-tab">Price Negotiation</button>
+          <button class="neg-tab" data-panel="neg-shipping-tab">Shipping &amp; Logistics</button>
+        </div>
+
+        <!-- PANEL 1: PRICE NEGOTIATION -->
+        <div class="neg-panel" id="neg-price-tab">
+          <!-- Success Box (Hidden initially) -->
+          <div id="negotiate-success" style="display:none;background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-primary);text-align:center;box-shadow:var(--shadow-lg)">
+            <span style="font-size:4rem;display:block;margin-bottom:1rem">🎉</span>
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--clr-primary);margin-bottom:.5rem">Negotiation Request Dispatched!</h3>
+            <p style="color:var(--clr-text-muted);margin-bottom:2rem">The exporter has been notified of your quote bid. You will receive an offer response via email within 24 hours.</p>
+            <a href="products.html" class="btn btn-primary">Return to Catalog</a>
+          </div>
+
+          <!-- Form Wrap -->
+          <div id="negotiate-form-wrap" style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border);box-shadow:var(--shadow-md)">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Submit Custom Pricing Quote</h3>
+            <form id="negotiate-form">
+              <div class="grid-2" style="margin-bottom:1rem">
+                <div>
+                  <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Desired Unit Price (INR)</label>
+                  <input type="number" id="desired-price" required placeholder="Enter offer price" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+                </div>
+                <div>
+                  <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Target Order Quantity</label>
+                  <input type="number" id="desired-qty" required placeholder="Enter target units" min="1" style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom:1rem">
+                <div>
+                  <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Destination Country</label>
+                  <select required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)">
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="DE">Germany</option>
+                    <option value="AU">Australia</option>
+                    <option value="CA">Canada</option>
+                    <option value="AE">UAE</option>
+                    <option value="JP">Japan</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Preferred Shipping Channel</label>
+                  <select required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)">
+                    <option value="Standard">Standard Air Delivery</option>
+                    <option value="Express">DHL Express Cargo</option>
+                    <option value="Air">Air Freight Sourcing</option>
+                    <option value="Sea">Sea Freight Bulk</option>
+                    <option value="Pickup">Ex-Works Factory Pickup</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-bottom:1.5rem">
+                <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Inquiry Notes / Special Requirements</label>
+                <textarea required rows="5" placeholder="Mention size specifications, customized labels, quality reports, or sample requirements..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">Dispatch Pricing Bid</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- PANEL 2: SHIPPING NEGOTIATION -->
+        <div class="neg-panel" id="neg-shipping-tab" style="display:none">
+          <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border);box-shadow:var(--shadow-md)">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1rem">Select Preferred Transit Mode</h3>
+            <p style="color:var(--clr-text-muted);font-size:var(--fs-sm);margin-bottom:2rem">Click to choose a shipping service profile. The seller will tailor pricing to your dispatch selection.</p>
+            
+            <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem">
+              <!-- Shipping method options -->
+              <div class="shipping-option-card selected" style="padding:1.5rem;border:2px solid var(--clr-primary);border-radius:var(--radius-lg);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:1rem;align-items:center">
+                  <span style="font-size:2rem">✉️</span>
+                  <div>
+                    <strong style="display:block">Standard Cargo Air</strong>
+                    <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Transit: 15-30 Days • Most Cost Efficient</span>
+                  </div>
+                </div>
+                <input type="radio" name="shipping-radio" checked style="accent-color:var(--clr-primary)" />
+              </div>
+              
+              <div class="shipping-option-card" style="padding:1.5rem;border:1px solid var(--clr-border);border-radius:var(--radius-lg);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:1rem;align-items:center">
+                  <span style="font-size:2rem">🚀</span>
+                  <div>
+                    <strong style="display:block">Express Courier (DHL/FedEx)</strong>
+                    <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Transit: 7-12 Days • Guaranteed Customs Brokerage</span>
+                  </div>
+                </div>
+                <input type="radio" name="shipping-radio" style="accent-color:var(--clr-primary)" />
+              </div>
+
+              <div class="shipping-option-card" style="padding:1.5rem;border:1px solid var(--clr-border);border-radius:var(--radius-lg);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:1rem;align-items:center">
+                  <span style="font-size:2rem">✈️</span>
+                  <div>
+                    <strong style="display:block">Commercial Air Freight</strong>
+                    <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Transit: 5-8 Days • For Large Heavy Cargo</span>
+                  </div>
+                </div>
+                <input type="radio" name="shipping-radio" style="accent-color:var(--clr-primary)" />
+              </div>
+
+              <div class="shipping-option-card" style="padding:1.5rem;border:1px solid var(--clr-border);border-radius:var(--radius-lg);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:1rem;align-items:center">
+                  <span style="font-size:2rem">🚢</span>
+                  <div>
+                    <strong style="display:block">Ocean Freight Cargo (FCL/LCL)</strong>
+                    <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">Transit: 30-45 Days • Best for Bulk Wholesalers</span>
+                  </div>
+                </div>
+                <input type="radio" name="shipping-radio" style="accent-color:var(--clr-primary)" />
+              </div>
+            </div>
+
+            <div style="margin-bottom:2rem">
+              <span style="font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;color:var(--clr-text-muted);display:block;margin-bottom:1rem">Target Sourcing Requests</span>
+              <div class="grid-2" style="gap:1rem">
+                <label style="display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm)">
+                  <input type="checkbox" /> Request Discounted Cargo Pricing
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm)">
+                  <input type="checkbox" /> Request Accelerated Customs Clearances
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm)">
+                  <input type="checkbox" /> Split Bulk Into Shipments
+                </label>
+                <label style="display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm)">
+                  <input type="checkbox" /> Coordinate Co-loading Discounts
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-bottom:1.5rem">
+              <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Special Packing or Delivery Directions</label>
+              <textarea rows="4" placeholder="Request custom crates, palletized packing, vacuum sealing or specific seaport delivery points..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+            </div>
+
+            <button onclick="gkToast('Custom Logistics Dispatched','The exporter will evaluate transit options and reply with a tailored quote within 24 hours.','success')" class="btn btn-primary w-full">Request Custom Logistics Proposal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: STICKY PRODUCT SUMMARY -->
+      <aside>
+        <div class="neg-product-card">
+          <span style="font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;color:var(--clr-text-muted);display:block;margin-bottom:1rem">Target Product Sourcing</span>
+          <img id="neg-product-img" src="assets/images/hero_banner.png" alt="Product Image" style="width:100%;height:200px;object-fit:cover;border-radius:var(--radius-lg);border:1px solid var(--clr-border);margin-bottom:1.5rem" />
+          <h4 id="neg-product-name" style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:.5rem">Product Name</h4>
+          
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--clr-border);padding-top:1rem;margin-top:1.5rem">
+            <span style="font-size:var(--fs-sm);color:var(--clr-text-muted)">Standard Sourcing Price:</span>
+            <strong id="neg-product-price" style="font-size:var(--fs-lg);color:var(--clr-dark)" data-inr="8900">₹8,900</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/negotiate.js"></script>
+
+<script>
+document.addEventListener('gk:currency-changed', function() {
+  const pPrice = document.getElementById('neg-product-price');
+  if (pPrice) {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id') || 'P001';
+    const product = gkGetProduct(productId);
+    if (product) {
+      pPrice.textContent = gkFormatPrice(product.price_inr, gkGetCurrency());
+    }
+  }
+});
+</script>
+</body>
+</html>

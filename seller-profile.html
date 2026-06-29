@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Profile — GlobalKart</title>
+  <meta name="description" content="View seller business profiles, reviews, and products. Sourced directly from verified Indian artisans and manufacturers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .seller-hero {
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-dark) 100%);
+      padding: 5rem 0 3rem;
+      color: white;
+      text-align: center;
+    }
+    .seller-avatar-main {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--clr-accent);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: -2.5rem;
+      position: relative;
+      z-index: 10;
+    }
+    .stat-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--clr-border);
+    }
+    .stat-number-green {
+      font-family: var(--font-display);
+      font-size: var(--fs-3xl);
+      font-weight: 800;
+      color: var(--clr-primary);
+      display: block;
+    }
+    
+    /* Contact Modal styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 500px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-2xl);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal-card {
+      transform: translateY(0);
+    }
+    
+    @media (max-width: 768px) {
+      .stats-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">G</div>
+        <span class="nav-logo-text">Global<span>Kart</span></span>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products, sellers, categories..." id="search-input" />
+        <div class="nav-search-dropdown" id="search-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);z-index:200;overflow:hidden;"></div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <a href="become-seller.html" class="nav-link">Become Seller</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="nav-currency" class="currency-switcher" title="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AED">د.إ AED</option>
+          <option value="JPY">¥ JPY</option>
+        </select>
+        <a href="products.html" class="nav-icon-btn" title="Wishlist">♡ <span class="nav-badge wishlist-nav-badge" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-spacer"></div>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About</a>
+    <a href="collections.html" class="mobile-nav-link">✨ Collections</a>
+    <a href="categories.html" class="mobile-nav-link">📦 Categories</a>
+    <a href="products.html" class="mobile-nav-link">🛍️ Products</a>
+    <a href="become-seller.html" class="mobile-nav-link">🏪 Become Seller</a>
+    <a href="track-order.html" class="mobile-nav-link">📍 Track Order</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+  </div>
+  <div style="display:flex;gap:1rem;padding:1rem 0">
+    <a href="login.html" class="btn btn-outline w-full">Log In</a>
+    <a href="signup.html" class="btn btn-primary w-full">Sign Up</a>
+  </div>
+</div>
+
+<!-- SELLER HERO -->
+<section class="seller-hero" id="seller-hero-wrap">
+  <div class="container">
+    <img id="seller-avatar" src="assets/images/seller_priya.png" alt="Seller Avatar" class="seller-avatar-main" />
+    <div style="display:flex;align-items:center;justify-content:center;gap:.5rem">
+      <h1 id="seller-name" style="font-family:var(--font-display);font-size:var(--fs-4xl);font-weight:800;margin:0">Seller Name</h1>
+      <span id="seller-verified-badge" class="badge-accent" style="font-size:var(--fs-xs);padding:.25rem .75rem">✓ Verified Sourcing</span>
+    </div>
+    <p id="seller-company" style="font-size:var(--fs-lg);color:var(--clr-accent-light);margin:.5rem 0 1rem;font-weight:600">Company Name</p>
+    <div style="display:flex;justify-content:center;gap:1.5rem;font-size:var(--fs-sm);color:rgba(255,255,255,0.7);flex-wrap:wrap">
+      <span id="seller-location">📍 Varanasi, Uttar Pradesh</span>
+      <span>•</span>
+      <span id="seller-since">Member Since 2017</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section style="background:var(--clr-surface);padding-bottom:4rem">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-number-green" id="stat-products">48</span>
+        <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em">Products Listed</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number-green" id="stat-countries">5</span>
+        <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em">Export Markets</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number-green" id="stat-response">98%</span>
+        <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em">Response Rate</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number-green" id="stat-time">2 Hours</span>
+        <span style="font-size:var(--fs-xs);color:var(--clr-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em">Avg Response</span>
+      </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:4rem 0 2rem;border-bottom:1px solid var(--clr-border);flex-wrap:wrap;gap:1.5rem">
+      <div style="display:flex;gap:2rem">
+        <button class="tab-btn active" data-tab="tab-products" style="padding-bottom:1rem;font-weight:700;background:none;border:none;cursor:pointer;border-bottom:3px solid var(--clr-primary);color:var(--clr-primary)">Products</button>
+        <button class="tab-btn" data-tab="tab-about" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted)">About Seller</button>
+        <button class="tab-btn" data-tab="tab-reviews" style="padding-bottom:1rem;font-weight:600;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;color:var(--clr-text-muted)">Feedbacks</button>
+      </div>
+      <button class="btn btn-accent" onclick="openContactModal()">Contact Exporter</button>
+    </div>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-panels">
+      <!-- Products tab -->
+      <div class="tab-panel active" id="tab-products">
+        <div class="grid-4" id="seller-products-grid">
+          <!-- Populated by script -->
+        </div>
+      </div>
+
+      <!-- About tab -->
+      <div class="tab-panel" id="tab-about" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Business Biography</h3>
+          <p id="seller-bio" style="line-height:1.85;color:var(--clr-text-2)">Biography detail...</p>
+          
+          <h4 style="font-family:var(--font-display);font-size:var(--fs-lg);margin:2rem 0 1rem">Global Export Reach</h4>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap" id="seller-flags">
+            <!-- Populated via script -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews tab -->
+      <div class="tab-panel" id="tab-reviews" style="display:none">
+        <div style="background:white;border-radius:var(--radius-xl);padding:3rem;border:1px solid var(--clr-border)">
+          <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem">Buyer Ratings &amp; Reviews</h3>
+          <div class="grid-3" id="seller-reviews-grid">
+            <!-- Populated by script -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT EXPORTER MODAL -->
+<div class="modal-overlay" id="contact-modal" onclick="if(event.target===this) closeContactModal()">
+  <div class="modal-card">
+    <button onclick="closeContactModal()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;font-size:1.5rem;cursor:pointer">✕</button>
+    <h3 style="font-family:var(--font-display);font-size:var(--fs-2xl);margin-bottom:1.5rem" id="modal-title">Inquire with Exporter</h3>
+    <form onsubmit="submitContactForm(event)">
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Your Name</label>
+        <input type="text" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+      </div>
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Your Business Email</label>
+        <input type="email" required style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border)" />
+      </div>
+      <div style="margin-bottom:1rem">
+        <label style="font-size:var(--fs-xs);font-weight:600;display:block;margin-bottom:.4rem">Target Products / Special Requests</label>
+        <textarea required rows="4" placeholder="Enter target quantity, specifications needed, or sample requests..." style="width:100%;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--clr-border);resize:none"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Send Inquiry Quote</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Global<span>Kart</span></div>
+        <p class="footer-desc">India's premier global marketplace connecting authentic Indian artisans and MSMEs with international buyers worldwide.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="products.html" class="footer-link">Browse Products</a>
+          <a href="categories.html" class="footer-link">All Categories</a>
+          <a href="collections.html" class="footer-link">Collections</a>
+          <a href="become-seller.html" class="footer-link">Become a Seller</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="faq.html" class="footer-link">FAQ</a>
+          <a href="track-order.html" class="footer-link">Track Order</a>
+          <a href="contact.html" class="footer-link">Contact Us</a>
+          <a href="about.html" class="footer-link">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:var(--fs-sm);color:rgba(255,255,255,0.6);margin-bottom:1rem">Get updates on new products and seller stories.</p>
+        <form onsubmit="event.preventDefault();gkToast('Subscribed!','Thank you for subscribing.','success')" style="display:flex;flex-direction:column;gap:.75rem">
+          <input type="email" placeholder="your@email.com" style="padding:.7rem 1rem;border-radius:var(--radius-pill);border:none;font-size:var(--fs-sm);background:rgba(255,255,255,0.1);color:white;outline:none" />
+          <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GlobalKart. All rights reserved. Made with ❤️ in India.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay"><button class="lightbox-close">✕</button><img class="lightbox-img" src="" alt="" /></div>
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const params = new URLSearchParams(window.location.search);
+  const sellerId = params.get('id') || 'S001';
+  const s = GK_SELLERS.find(x => x.id === sellerId) || GK_SELLERS[0];
+
+  // Set Profile Metadata
+  document.title = `${s.name} Profile — GlobalKart`;
+  document.getElementById('seller-avatar').src = s.avatar;
+  document.getElementById('seller-avatar').alt = s.name;
+  document.getElementById('seller-name').textContent = s.name;
+  document.getElementById('seller-company').textContent = s.company;
+  document.getElementById('seller-location').textContent = `📍 ${s.location}`;
+  document.getElementById('seller-since').textContent = `Member Since ${s.since}`;
+  document.getElementById('seller-verified-badge').style.display = s.verified ? 'inline-block' : 'none';
+
+  // Stats boxes
+  document.getElementById('stat-products').textContent = s.productsListed;
+  document.getElementById('stat-countries').textContent = s.exportCountries.length;
+  document.getElementById('stat-response').textContent = `${s.responseRate}%`;
+  document.getElementById('stat-time').textContent = s.responseTime;
+
+  // About Tab details
+  document.getElementById('seller-bio').textContent = s.bio;
+  document.getElementById('seller-flags').innerHTML = s.exportCountryNames.map(name => `
+    <span style="font-size:var(--fs-xs);background:var(--clr-primary-pale);color:var(--clr-primary);padding:.4rem .8rem;border-radius:var(--radius-pill);font-weight:600">🌍 ${name}</span>
+  `).join('');
+
+  // Products filtered by Seller ID
+  const sellerProdsGrid = document.getElementById('seller-products-grid');
+  const filteredProds = GK_PRODUCTS.filter(x => x.sellerId === s.id);
+  if (filteredProds.length === 0) {
+    sellerProdsGrid.innerHTML = `<p style="grid-column:1/-1;color:var(--clr-text-muted);text-align:center">No active product listings.</p>`;
+  } else {
+    sellerProdsGrid.innerHTML = filteredProds.map(gkProductCardHTML).join('');
+  }
+
+  // Reviews filtered by Seller ID (or general reviews for demo)
+  const sellerReviewsGrid = document.getElementById('seller-reviews-grid');
+  const filteredReviews = GK_REVIEWS.filter(r => {
+    const prod = GK_PRODUCTS.find(p => p.id === r.productId);
+    return prod && prod.sellerId === s.id;
+  });
+  
+  const reviewsToShow = filteredReviews.length > 0 ? filteredReviews : GK_REVIEWS.slice(0, 3);
+  sellerReviewsGrid.innerHTML = reviewsToShow.map(r => `
+    <div class="review-card" style="background:white;border:1px solid var(--clr-border);border-radius:var(--radius-lg);padding:1.5rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+        <strong style="font-size:var(--fs-sm)">${r.buyerName}</strong>
+        <span style="font-size:var(--fs-xs);color:var(--clr-text-muted)">📍 ${r.country}</span>
+      </div>
+      <div style="color:var(--clr-accent);margin-bottom:.5rem">${'★'.repeat(r.rating)}</div>
+      <p style="font-size:var(--fs-sm);color:var(--clr-text);line-height:1.6">"${r.comment}"</p>
+    </div>
+  `).join('');
+
+  // Modal Title Setup
+  document.getElementById('modal-title').textContent = `Inquire with ${s.name}`;
+
+  // Tabs Toggle
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.borderBottomColor = 'transparent';
+        b.style.color = 'var(--clr-text-muted)';
+        b.style.fontWeight = '600';
+      });
+      btn.classList.add('active');
+      btn.style.borderBottomColor = 'var(--clr-primary)';
+      btn.style.color = 'var(--clr-primary)';
+      btn.style.fontWeight = '700';
+      
+      const tabId = btn.dataset.tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+    });
+  });
+
+  // Currency rendering
+  gkRefreshPrices();
+  document.addEventListener('gk:currency-changed', gkRefreshPrices);
+  if (typeof gkInitReveal === 'function') gkInitReveal();
+});
+
+// Modal Logic
+function openContactModal() {
+  document.getElementById('contact-modal').classList.add('open');
+}
+function closeContactModal() {
+  document.getElementById('contact-modal').classList.remove('open');
+}
+function submitContactForm(e) {
+  e.preventDefault();
+  closeContactModal();
+  gkToast('Inquiry Dispatched', 'Your sourcing inquiry has been forwarded to the exporter. They will respond via email.', 'success');
+}
+</script>
+</body>
+</html>
